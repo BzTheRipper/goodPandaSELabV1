@@ -1,0 +1,22 @@
+// Signup form for the temporary client-side authentication flow.
+function SignupForm({ onSubmit, onSwitch }) {
+  return (
+    <section className="auth-card" aria-labelledby="auth-title">
+      <p className="eyebrow">Welcome to GoodPanda</p>
+      <h1 id="auth-title">Create your account</h1>
+      <p className="form-intro">Sign up to get started.</p>
+      <form onSubmit={onSubmit}>
+        <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
+        <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+        <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
+        <button className="button button-primary submit-button" type="submit">Sign up</button>
+      </form>
+      <p className="form-switch">
+        Already have an account?{' '}
+        <button type="button" onClick={onSwitch}>Log in</button>
+      </p>
+    </section>
+  )
+}
+
+export default SignupForm
