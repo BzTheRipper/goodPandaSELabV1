@@ -1,0 +1,4 @@
+npm init -y
+npm install express cors
+npm install nodemon
+npm install -g nodemon

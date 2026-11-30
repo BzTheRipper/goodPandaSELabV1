@@ -10,9 +10,13 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "vite": "latest"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@rolldown/plugin-babel": "^0.3.2",
+    "babel-plugin-react-compiler": "^1.0.0"
+  }
 }

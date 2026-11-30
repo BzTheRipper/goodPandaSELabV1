@@ -1,7 +1,13 @@
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
-// Configures Vite to transform and serve the React frontend.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] })
+  ],
+  server:{
+    port: 3000
+  },
 })
