@@ -51,6 +51,23 @@ For a production-style process, use `npm start`. Copy `backend/.env.example` to 
 
 From the repository root, run `docker compose up --build`. The frontend is exposed on `http://localhost:3000` and the backend on `http://localhost:5000`.
 
+### Docker dependency troubleshooting
+
+If Vite reports `Failed to resolve import` or the backend reports `ERR_MODULE_NOT_FOUND` for a package that is already listed in the relevant `package.json`, Docker may be using a stale `/app/node_modules` volume. This can happen after adding a dependency such as `react-router-dom`. From the directory containing the relevant Compose file, remove the volumes and rebuild:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+If the error persists, force a clean image rebuild:
+
+```bash
+docker compose down -v
+docker compose build --no-cache
+docker compose up
+```
+
 ## Validation
 
 After frontend changes, run `npm run build` from `frontend/`. After backend changes, run `npm start` or `npm run dev` from `backend/` with valid environment variables and verify the affected API behavior.
