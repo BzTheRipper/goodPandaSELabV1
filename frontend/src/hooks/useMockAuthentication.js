@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 // Encapsulates the temporary client-side authentication state.
 function useMockAuthentication() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const logIn = () => setIsLoggedIn(true)
-  const logOut = () => setIsLoggedIn(false)
+  const logIn = () => setIsLoggedIn(true);
+  const logOut = () => setIsLoggedIn(false);
 
-  return { isLoggedIn, logIn, logOut }
+  return { isLoggedIn, logIn, logOut };
 }
 
-export default useMockAuthentication
+export default useMockAuthentication;

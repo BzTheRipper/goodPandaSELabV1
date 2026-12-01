@@ -1,19 +1,34 @@
 import jwt from "jsonwebtoken";
-import dotenv from 'dotenv';
 
-dotenv.config();
-export const generateToken = (userId, res) => {
-    const token = jwt.sign({userId}, process.env.JWT_SECRET, {expiresIn:"7d"})
+// Creates the signed session token used by both browser and API clients.
+export function createToken(user) {
+  return jwt.sign(
+    { userId: user._id.toString(), role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" }
+  );
+}
 
-    const expiredTime = 7*24*60*60*1000 // mili seconds
+// Stores the token in an HTTP-only cookie for browser sessions.
+export function setAuthCookie(res, token) {
+  res.cookie("jwt", token, {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 24 * 60 * 60 * 1000,
+  });
+}
 
-    // This is the cookie that will be sent to the frontend, it will be stored in the browser and will be sent with every request to the backend
-    res.cookie("jwt", token, {
-        maxAge: expiredTime,
-        httpOnly: true, // prevent XSS attacks cross-site scripting attacks
-        sameSite: "strict", // CSRF attacks cross-site request 
-        secure: process.env.NODE_ENV === "development"
-    })
+// Removes the browser session cookie during logout.
+export function clearAuthCookie(res) {
+  res.clearCookie("jwt", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
+}
 
-    return token;
+// Keeps response serialization consistent across authentication endpoints.
+export function serializeUser(user) {
+  return { id: user._id, name: user.name, email: user.email, role: user.role };
 }

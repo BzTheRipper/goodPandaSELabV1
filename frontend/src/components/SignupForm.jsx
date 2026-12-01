@@ -1,6 +1,4 @@
 // Signup form for the temporary client-side authentication flow.
-
-
 function SignupForm({ onSubmit, onSwitch }) {
   return (
     <section className="auth-card" aria-labelledby="auth-title">
@@ -18,7 +16,7 @@ function SignupForm({ onSubmit, onSwitch }) {
         <button type="button" onClick={onSwitch}>Log in</button>
       </p>
     </section>
-  )
+  );
 }
 
-export default SignupForm
+export default SignupForm;

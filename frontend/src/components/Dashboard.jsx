@@ -1,4 +1,4 @@
-import Navigation from './Navigation'
+import Navigation from "./Navigation";
 
 // Temporary dashboard displayed after the mock authentication flow succeeds.
 function Dashboard({ onLogout }) {
@@ -17,7 +17,7 @@ function Dashboard({ onLogout }) {
         </div>
       </section>
     </main>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;

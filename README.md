@@ -1,6 +1,6 @@
 # GoodPandaV2
 
-GoodPandaV2 is a full-stack application with a React/Vite frontend and a separate Express/MongoDB backend. The authentication API is available, but the frontend still uses a mock client-side flow until API integration is implemented.
+GoodPandaV2 is a full-stack application with a React/Vite frontend and a separate Express/MongoDB backend. The backend authentication API is implemented, while the frontend currently demonstrates a mock client-side flow and does not call the API.
 
 ## Project structure
 
@@ -23,7 +23,12 @@ npm run build
 
 ## Authentication API
 
-The backend exposes `POST /api/auth/signup` and `POST /api/auth/login`.
+The backend exposes these authentication endpoints:
+
+- `POST /api/auth/signup`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/check`
 
 Signup accepts `name`, `email`, `password`, and an optional `role`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`.
 
@@ -36,14 +41,16 @@ For local development only:
 
 Do not reuse these credentials in shared, staging, or production environments.
 
-Passwords are stored as bcrypt hashes. Successful requests return a JWT and a user object containing `id`, `name`, `email`, and `role`. The frontend login and signup forms do not call these endpoints yet; they only demonstrate the temporary mock flow described in `AGENTS.md`.
+Passwords are stored as bcrypt hashes. Successful signup and login requests return a JWT and a user object containing `id`, `name`, `email`, and `role`. They also set an HTTP-only `jwt` cookie for browser sessions. The check endpoint accepts that cookie or a bearer token and returns the current user.
 
 ## Backend development
 
 Run these commands from the `backend/` directory:
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
 For a production-style process, use `npm start`. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and a strong `JWT_SECRET` before starting the API. The default API port is `5000`.
 
@@ -70,21 +77,15 @@ docker compose up
 
 ## Validation
 
-After frontend changes, run `npm run build` from `frontend/`. After backend changes, run `npm start` or `npm run dev` from `backend/` with valid environment variables and verify the affected API behavior.
+After frontend changes, run `npm run build` from `frontend/`. After backend changes, run `npm start` or `npm run dev` from `backend/` with valid environment variables and verify the affected API behavior. Backend startup fails clearly when `MONGODB_URI` is missing or the database connection cannot be established.
 
 ## Documentation maintenance
 
 Keep this README and `AGENTS.md` updated periodically. Update them whenever project setup, structure, conventions, workflows, or user-facing behavior changes.
 
 
-### Login Policy:
-Customer
-Restaurant Owner
-Admin
------------------------
-### Signup Policy:
-Customer
-Restaurant Owner
+## Product policies
 
-## Stuff Policy
-There should be a page inside the restaurant owners side and it will be dedicatedly made for the stuff and the stuff need password to access that page from where he can control the drones. The restaurant owner can change that pages password. There should be a stuff password too whichs OTP will directly go to the restaurant owners email.
+- Login supports customer, restaurant owner, and admin accounts.
+- Signup supports customer and restaurant owner accounts.
+- A future restaurant-owner area will provide staff access for drone control. Staff access, password changes, and owner-email OTP verification are planned features and are not implemented yet.
