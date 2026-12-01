@@ -88,4 +88,5 @@ Keep this README and `AGENTS.md` updated periodically. Update them whenever proj
 
 - Login supports customer, restaurant owner, and admin accounts.
 - Signup supports customer and restaurant owner accounts.
+- The mock frontend login and signup forms let you preview the role-specific empty dashboards for each account type. This selection is client-side only until the frontend is connected to the backend authentication API.
 - A future restaurant-owner area will provide staff access for drone control. Staff access, password changes, and owner-email OTP verification are planned features and are not implemented yet.

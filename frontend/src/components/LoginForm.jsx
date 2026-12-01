@@ -8,6 +8,14 @@ function LoginForm({ onSubmit, onSwitch }) {
       <form onSubmit={onSubmit}>
         <label>Email or phone<input name="identifier" type="text" autoComplete="username" placeholder="you@example.com or 01712345678" required /></label>
         <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
+        {/* Lets the mock flow preview each role-specific dashboard. */}
+        <label>Continue as
+          <select name="role" defaultValue="customer">
+            <option value="customer">Customer</option>
+            <option value="restaurant_owner">Restaurant owner</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
         <button className="button button-primary submit-button" type="submit">Log in</button>
       </form>
       <p className="form-switch">

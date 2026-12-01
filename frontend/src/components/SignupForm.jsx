@@ -16,6 +16,13 @@ function SignupForm({ onSubmit, onSwitch }) {
           </span>
         </label>
         <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
+        {/* Signup exposes only the roles allowed by the backend's public signup contract. */}
+        <label>Account type
+          <select name="role" defaultValue="customer">
+            <option value="customer">Customer</option>
+            <option value="restaurant_owner">Restaurant owner</option>
+          </select>
+        </label>
         <button className="button button-primary submit-button" type="submit">Sign up</button>
       </form>
       <p className="form-switch">

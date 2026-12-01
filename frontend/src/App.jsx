@@ -7,14 +7,14 @@ import useMockAuthentication from "./hooks/useMockAuthentication";
 
 // Coordinates route-based authentication pages and the temporary client-side session.
 function App() {
-  const { isLoggedIn, logIn, logOut } = useMockAuthentication();
+  const { isLoggedIn, role, logIn, logOut } = useMockAuthentication();
   const navigate = useNavigate();
   const location = useLocation();
 
   // Completes the temporary client-side authentication flow and redirects to the dashboard.
   const handleSubmit = (event) => {
     event.preventDefault();
-    logIn();
+    logIn(new FormData(event.currentTarget).get("role"));
     navigate("/dashboard");
   };
 
@@ -54,7 +54,7 @@ function App() {
       <Route
         path="/dashboard"
         element={
-          isLoggedIn ? <Dashboard onLogout={handleLogout} /> : <Navigate to="/login" state={{ from: location }} replace />
+          isLoggedIn ? <Dashboard role={role} onLogout={handleLogout} /> : <Navigate to="/login" state={{ from: location }} replace />
         }
       />
       <Route path="*" element={<Navigate to="/login" replace />} />
