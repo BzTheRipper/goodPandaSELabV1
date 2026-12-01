@@ -20,9 +20,13 @@ npm run build
 
 `npm run build` is the required validation command after frontend changes.
 
-## Current authentication behavior
+## Authentication API
 
-Login and signup are mock client-side flows. Submitting either form opens the temporary dashboard without contacting a backend. This is not real authentication.
+The backend exposes `POST /api/auth/signup` and `POST /api/auth/login`.
+
+Signup accepts `name`, `email`, `password`, and an optional `role`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`.
+
+Passwords are stored as bcrypt hashes. Set `MONGODB_URI` and a strong `JWT_SECRET` in `backend/.env` before starting the backend. Successful requests return a JWT and a user object containing `id`, `name`, `email`, and `role`.
 
 ## Documentation maintenance
 
