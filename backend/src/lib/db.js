@@ -6,7 +6,7 @@ const mongoo_uri = process.env.MONGODB_URI;
 
 export const connectDB = async () => {
     try{
-        const connection = await mongoose.connect(mongoo_uri);
+        const connection = await mongoose.connect(mongoo_uri, { dbName: "UserDataBase" });
         console.log(`MongoDB Connected: ${connection.connection.host}`)
 
     }catch(error){

@@ -1,4 +1,6 @@
 // Signup form for the temporary client-side authentication flow.
+
+
 function SignupForm({ onSubmit, onSwitch }) {
   return (
     <section className="auth-card" aria-labelledby="auth-title">
