@@ -27,6 +27,15 @@ The backend exposes `POST /api/auth/signup` and `POST /api/auth/login`.
 
 Signup accepts `name`, `email`, `password`, and an optional `role`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`.
 
+### Development admin account
+
+For local development only:
+
+- Email: `admin@email.com`
+- Password: `admin123`
+
+Do not reuse these credentials in shared, staging, or production environments.
+
 Passwords are stored as bcrypt hashes. Successful requests return a JWT and a user object containing `id`, `name`, `email`, and `role`. The frontend login and signup forms do not call these endpoints yet; they only demonstrate the temporary mock flow described in `AGENTS.md`.
 
 ## Backend development
