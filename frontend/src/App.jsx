@@ -11,17 +11,20 @@ function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Completes the temporary client-side authentication flow and redirects to the dashboard.
   const handleSubmit = (event) => {
     event.preventDefault();
     logIn();
     navigate("/dashboard");
   };
 
+  // Clears the temporary session and returns the user to the login page.
   const handleLogout = () => {
     logOut();
     navigate("/login");
   };
 
+  // Wraps either authentication form in the shared public-page layout.
   const renderAuthenticationPage = (form) => (
     <main className="auth-page">
       <Navigation>

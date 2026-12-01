@@ -1,11 +1,12 @@
 # GoodPandaV2
 
-GoodPandaV2 is a full-stack application with a React and Vite frontend. The backend is currently separate and is not connected to the frontend.
+GoodPandaV2 is a full-stack application with a React/Vite frontend and a separate Express/MongoDB backend. The authentication API is available, but the frontend still uses a mock client-side flow until API integration is implemented.
 
 ## Project structure
 
 - `frontend/` — React and Vite application.
-- `backend/` — Separate backend code.
+- `backend/` — Express API, MongoDB connection, and authentication routes.
+- `docker-compose.yml` — Runs the frontend and backend containers together.
 - `AGENTS.md` — Repository conventions and instructions for coding agents.
 
 ## Frontend development
@@ -26,7 +27,24 @@ The backend exposes `POST /api/auth/signup` and `POST /api/auth/login`.
 
 Signup accepts `name`, `email`, `password`, and an optional `role`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`.
 
-Passwords are stored as bcrypt hashes. Set `MONGODB_URI` and a strong `JWT_SECRET` in `backend/.env` before starting the backend. Successful requests return a JWT and a user object containing `id`, `name`, `email`, and `role`.
+Passwords are stored as bcrypt hashes. Successful requests return a JWT and a user object containing `id`, `name`, `email`, and `role`. The frontend login and signup forms do not call these endpoints yet; they only demonstrate the temporary mock flow described in `AGENTS.md`.
+
+## Backend development
+
+Run these commands from the `backend/` directory:
+
+    npm install
+    npm run dev
+
+For a production-style process, use `npm start`. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and a strong `JWT_SECRET` before starting the API. The default API port is `5000`.
+
+## Docker Compose
+
+From the repository root, run `docker compose up --build`. The frontend is exposed on `http://localhost:3000` and the backend on `http://localhost:5000`.
+
+## Validation
+
+After frontend changes, run `npm run build` from `frontend/`. After backend changes, run `npm start` or `npm run dev` from `backend/` with valid environment variables and verify the affected API behavior.
 
 ## Documentation maintenance
 
