@@ -29,7 +29,7 @@ function App() {
     <main className="auth-page">
       <Navigation>
         <span className="status">
-          <span aria-hidden="true">●</span> React frontend
+          <span aria-hidden="true">●</span>
         </span>
       </Navigation>
       {form}
