@@ -1,28 +1,33 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 
-// Authenticates requests using the HTTP-only cookie or an Authorization bearer token.
 export const protectRoute = async (req, res, next) => {
-  try {
-    const bearerToken = req.headers.authorization?.startsWith("Bearer ")
-      ? req.headers.authorization.slice(7)
-      : null;
-    const token = req.cookies.jwt || bearerToken;
+    try {
+        // Taking cookies from frontend borrowser, and checking if the cookie is present or not, if not then return unauthorized
+        const token = req.cookies.jwt;
 
-    if (!token) {
-      return res.status(401).json({ message: "Authentication required." });
+        if (!token) {
+            return res.status(400).json({ message: "Unauthorized - No Token Provided" });
+        }
+
+        const decode = jwt.verify(token, process.env.JWT_SECRET);
+
+        if (!decode) {
+            return res.status(400).json({ message: "Unauthorized - Invalid Token" });
+        }
+
+        const user = await User.findById(decode.userId).select("-password");
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        req.user = user;
+
+        next();
+
+    } catch (err) {
+        console.log("Error in protectRoute middleware: ", err.message);
+        res.status(500).json({ message: "Internal server error" });
     }
-
-    const { userId } = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(userId);
-
-    if (!user) {
-      return res.status(401).json({ message: "User not found." });
-    }
-
-    req.user = user;
-    return next();
-  } catch (error) {
-    return res.status(401).json({ message: "Invalid or expired token." });
-  }
-};
+}

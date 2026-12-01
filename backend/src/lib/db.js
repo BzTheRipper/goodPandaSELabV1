@@ -9,7 +9,7 @@ const mongoUri = process.env.MONGODB_URI;
 export const connectDB = async () => {
   if (!mongoUri) throw new Error("MONGODB_URI is not configured");
   try {
-    const connection = await mongoose.connect(mongoUri);
+    const connection = await mongoose.connect(mongoUri, { dbName: "UserDataBase" });
     console.log(`MongoDB Connected: ${connection.connection.host}`);
   } catch (error) {
     console.log("MongoDB Connection Error", error.message);

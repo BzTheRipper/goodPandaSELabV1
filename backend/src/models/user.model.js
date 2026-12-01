@@ -3,19 +3,39 @@ import mongoose from "mongoose";
 // Stores the minimum identity and authorization data required by GoodPanda.
 const userSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 100 },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    name: { 
+        type: String, 
+        required: true, 
+        trim: true, 
+        maxlength: 100 
+    },
+    email: { 
+        type: String, 
+        required: true, 
+        unique: true, 
+        lowercase: true, 
+        trim: true },
     // Bangladeshi mobile number, stored in full: +880 followed by 10 digits.
-    phone: { type: String, required: true, unique: true, match: /^\+8801\d{9}$/ },
-    passwordHash: { type: String, required: true, select: false },
+    phone: {
+        type: String, 
+        required: true, 
+        unique: true, 
+        match: /^\+8801\d{9}$/ 
+    },
+    passwordHash: { 
+        type: String, 
+        required: true, 
+        select: false 
+    },
     role: {
       type: String,
-      enum: ["customer", "restaurant_owner", "admin"],
+      enum: ["customer", "restaurant_owner"],
       required: true,
       default: "customer",
     },
+
   },
   { timestamps: true }
 );
 
-export default mongoose.model("User", userSchema);
+export default mongoose.model("user", userSchema);

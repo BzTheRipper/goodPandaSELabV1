@@ -1,9 +1,11 @@
+// App.jsx
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 import LoginForm from "./components/LoginForm";
 import Navigation from "./components/Navigation";
 import SignupForm from "./components/SignupForm";
 import useMockAuthentication from "./hooks/useMockAuthentication";
+import axios from 'axios';
 
 // Coordinates route-based authentication pages and the temporary client-side session.
 function App() {
@@ -12,10 +14,35 @@ function App() {
   const location = useLocation();
 
   // Completes the temporary client-side authentication flow and redirects to the dashboard.
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    logIn(new FormData(event.currentTarget).get("role"));
-    navigate("/dashboard");
+  const handleSignupSubmit = (event) => {
+    try {
+      event.preventDefault();
+      console.log("Sign up form submitted");
+      const formData = new FormData(event.currentTarget);
+      const data = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        password: formData.get("password"),
+        role: formData.get("role"),
+      };
+
+      // Send the signup data to the backend API
+      const res = axios.post('http://localhost:5000/api/auth/signup', data)
+
+      console.log("Response from backend:", res.message);
+    } catch (error) {
+      console.error("Error during signup:", error);
+    }
+  };
+
+  const handleLoginSubmit = (event) => {
+    try {
+      event.preventDefault();
+      console.log("in login")
+    } catch (error) {
+      console.error("Error during login:", error);
+    }
   };
 
   // Clears the temporary session and returns the user to the login page.
@@ -42,13 +69,13 @@ function App() {
       <Route
         path="/login"
         element={renderAuthenticationPage(
-          <LoginForm onSubmit={handleSubmit} onSwitch={() => navigate("/signup")} />,
+          <LoginForm onSubmit={handleLoginSubmit} onSwitch={() => navigate("/signup")} />,
         )}
       />
       <Route
         path="/signup"
         element={renderAuthenticationPage(
-          <SignupForm onSubmit={handleSubmit} onSwitch={() => navigate("/login")} />,
+          <SignupForm onSubmit={handleSignupSubmit} onSwitch={() => navigate("/login")} />,
         )}
       />
       <Route
@@ -61,5 +88,6 @@ function App() {
     </Routes>
   );
 }
+
 
 export default App;
