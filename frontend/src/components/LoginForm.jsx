@@ -6,7 +6,7 @@ function LoginForm({ onSubmit, onSwitch }) {
       <h1 id="auth-title">Log in to your account</h1>
       <p className="form-intro">Enter your details to continue.</p>
       <form onSubmit={onSubmit}>
-        <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+        <label>Email or phone<input name="identifier" type="text" autoComplete="username" placeholder="you@example.com or 01712345678" required /></label>
         <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
         <button className="button button-primary submit-button" type="submit">Log in</button>
       </form>

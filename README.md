@@ -30,7 +30,7 @@ The backend exposes these authentication endpoints:
 - `POST /api/auth/logout`
 - `GET /api/auth/check`
 
-Signup accepts `name`, `email`, `password`, and an optional `role`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`.
+Signup accepts `name`, `email`, `phone`, `password`, and an optional `role`. `phone` is the 10 digits after `+880`, starting with `1` (for example `1712345678`); it must be unique and is stored as `+8801712345678`. Public signup roles are `customer` and `restaurant_owner`; admin accounts must be created through a protected administrative process. Login supports all three roles: `customer`, `restaurant_owner`, and `admin`. It accepts `password` and an `identifier`, which is either the email or the phone number (`1712345678`, `01712345678`, or `+8801712345678`). The older `email` field still works.
 
 ### Development admin account
 
@@ -41,7 +41,7 @@ For local development only:
 
 Do not reuse these credentials in shared, staging, or production environments.
 
-Passwords are stored as bcrypt hashes. Successful signup and login requests return a JWT and a user object containing `id`, `name`, `email`, and `role`. They also set an HTTP-only `jwt` cookie for browser sessions. The check endpoint accepts that cookie or a bearer token and returns the current user.
+Passwords are stored as bcrypt hashes. Successful signup and login requests return a JWT and a user object containing `id`, `name`, `email`, `phone`, and `role`. They also set an HTTP-only `jwt` cookie for browser sessions. The check endpoint accepts that cookie or a bearer token and returns the current user.
 
 ## Backend development
 

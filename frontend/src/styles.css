@@ -22,6 +22,9 @@ form { display: grid; gap: 18px; }
 label { display: grid; gap: 7px; color: #315b4e; font-size: .85rem; font-weight: 600; }
 input { width: 100%; border: 1px solid #cbd8ce; border-radius: 8px; padding: 12px 13px; color: #1f302b; background: #fff; outline: none; }
 input:focus { border-color: #4b8b73; box-shadow: 0 0 0 3px #4b8b7320; }
+/* Places the fixed +880 country code beside the phone input. */
+.phone-field { display: flex; align-items: stretch; gap: 8px; }
+.phone-prefix { display: grid; place-items: center; border: 1px solid #cbd8ce; border-radius: 8px; padding: 0 12px; background: #eef3ee; }
 .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 13px 20px; font-size: .9rem; font-weight: 600; cursor: pointer; }
 .button-primary { color: #f5f7f2; background: #1f5748; }
 .submit-button { width: 100%; margin-top: 4px; }

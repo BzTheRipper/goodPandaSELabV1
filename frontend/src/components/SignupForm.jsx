@@ -8,6 +8,13 @@ function SignupForm({ onSubmit, onSwitch }) {
       <form onSubmit={onSubmit}>
         <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
         <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+        <label>
+          Phone number
+          <span className="phone-field">
+            <span className="phone-prefix">+880</span>
+            <input name="phone" type="tel" inputMode="numeric" placeholder="1712345678" pattern="1[0-9]{9}" maxLength="10" title="Enter 10 digits starting with 1" required />
+          </span>
+        </label>
         <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
         <button className="button button-primary submit-button" type="submit">Sign up</button>
       </form>

@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import User from "../models/user.model.js";
-import { clearAuthCookie, createToken, serializeUser, setAuthCookie } from "../lib/utils.js";
+import { clearAuthCookie, createToken, formatPhone, serializeUser, setAuthCookie } from "../lib/utils.js";
 
 const signupRoles = new Set(["customer", "restaurant_owner"]);
 const loginRoles = new Set(["customer", "restaurant_owner", "admin"]);
@@ -8,11 +8,15 @@ const loginRoles = new Set(["customer", "restaurant_owner", "admin"]);
 // Registers customers and restaurant owners; admin accounts are provisioned separately.
 export async function signup(req, res) {
   try {
-    const { name, email, password, role = "customer" } = req.body;
+    const { name, email, phone, password, role = "customer" } = req.body;
     const normalizedEmail = email?.trim().toLowerCase();
 
-    if (!name?.trim() || !normalizedEmail || !password || !signupRoles.has(role)) {
-      return res.status(400).json({ message: "Name, email, password, and a valid signup role are required." });
+    if (!name?.trim() || !normalizedEmail || !phone || !password || !signupRoles.has(role)) {
+      return res.status(400).json({ message: "Name, email, phone number, password, and a valid signup role are required." });
+    }
+    const fullPhone = formatPhone(phone);
+    if (!fullPhone) {
+      return res.status(400).json({ message: "Enter the 10 digits after +880, starting with 1." });
     }
     if (password.length < 6) {
       return res.status(400).json({ message: "Password must be at least 6 characters." });
@@ -20,9 +24,12 @@ export async function signup(req, res) {
     if (await User.exists({ email: normalizedEmail })) {
       return res.status(409).json({ message: "An account with this email already exists." });
     }
+    if (await User.exists({ phone: fullPhone })) {
+      return res.status(409).json({ message: "An account with this phone number already exists." });
+    }
 
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await User.create({ name: name.trim(), email: normalizedEmail, passwordHash, role });
+    const user = await User.create({ name: name.trim(), email: normalizedEmail, phone: fullPhone, passwordHash, role });
     const token = createToken(user);
     setAuthCookie(res, token);
 
@@ -35,12 +42,15 @@ export async function signup(req, res) {
 // Authenticates all supported roles and starts a browser/API session.
 export async function login(req, res) {
   try {
-    const { email, password } = req.body;
-    const normalizedEmail = email?.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail }).select("+passwordHash");
+    const { identifier = req.body.email, password } = req.body;
+    const typed = typeof identifier === "string" ? identifier.trim() : "";
+    // A phone may be typed as 1712345678, 01712345678 or +8801712345678.
+    const fullPhone = formatPhone(typed.replace(/^(\+880|0)/, ""));
+    const query = fullPhone ? { phone: fullPhone } : { email: typed.toLowerCase() };
+    const user = await User.findOne(query).select("+passwordHash");
 
     if (!user || !loginRoles.has(user.role) || !(await bcrypt.compare(password || "", user.passwordHash))) {
-      return res.status(401).json({ message: "Invalid email or password." });
+      return res.status(401).json({ message: "Invalid email, phone number, or password." });
     }
 
     const token = createToken(user);

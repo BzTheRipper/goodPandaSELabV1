@@ -28,7 +28,13 @@ export function clearAuthCookie(res) {
   });
 }
 
+// Takes the 10 digits typed after +880 and returns the full number, or null if invalid.
+export function formatPhone(digits) {
+  const trimmed = typeof digits === "string" ? digits.trim() : "";
+  return /^1\d{9}$/.test(trimmed) ? `+880${trimmed}` : null;
+}
+
 // Keeps response serialization consistent across authentication endpoints.
 export function serializeUser(user) {
-  return { id: user._id, name: user.name, email: user.email, role: user.role };
+  return { id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role };
 }
