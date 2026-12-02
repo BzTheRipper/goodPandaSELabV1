@@ -57,11 +57,11 @@ export async function login(req, res) {
   try {
     const { identity, password } = req.body;
 
-    const userByPhone = null;
+    var userByPhone = null;
     // Check if identity is an email
     const userByEmail = await User.findOne({ email: identity });
     if (!userByEmail)
-    {
+    { 
       // A phone may be typed as 1712345678, 01712345678 or +8801712345678.
       const fullPhone = formatPhone(identity.replace(/^(\+880|0)/, ""));
       // Check if a user exists with the formatted phone number
