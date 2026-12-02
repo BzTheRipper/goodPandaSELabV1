@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import User from "../models/user.model.js";
-import { formatPhone, generateUserTokens, clearAuthCookie } from "../lib/utils.js";
+import { formatPhone, generateUserTokens, clearAuthCookie, serializeUser } from "../lib/utils.js";
 
 const signupRoles = new Set(["customer", "restaurant_owner"]);
 const loginRoles = new Set(["customer", "restaurant_owner", "admin"]);
@@ -42,6 +42,7 @@ export async function signup(req, res) {
       email: user.email,
       profilepic: user.profilepic,
       usertype: user.usertype,
+      success: true,
       message: `Hello ${user.name}, your account has been created successfully.`
     });
 

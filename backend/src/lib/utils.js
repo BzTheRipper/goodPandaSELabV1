@@ -39,6 +39,23 @@ export function formatPhone(digits) {
         console.error("Error formatting phone number in backend utils.js:", error);
         return null;
     }
-    
+
+}
+
+export function serializeUser(user) {
+    try {
+        return {
+
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            role: user.role,
+            profilepic: user.profilepic
+        };
+    } catch (error) {
+        console.error("Error serializing user in backend utils.js:", error);
+        return null;
+    }
 }
 

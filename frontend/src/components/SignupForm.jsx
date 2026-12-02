@@ -15,7 +15,7 @@ export default function SignupForm( {onSubmit, onSwitch} ) {
           Phone number
           <span className="phone-field">
             <span className="phone-prefix">+880</span>
-            <input name="phone" type="tel" inputMode="numeric" placeholder="1712345678" pattern="1[0-9]{9}" maxLength="10" title="Enter 10 digits starting with 1" required />
+            <input name="phone" type="tel" inputMode="numeric" placeholder="1712345678" pattern="1[0-9]{9}" maxLength="11" title="Enter 10 digits starting with 1" required />
           </span>
         </label>
         <label>Password<input name="password" type="password" placeholder="••••••••" minLength="6" required /></label>
