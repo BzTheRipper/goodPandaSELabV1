@@ -13,7 +13,7 @@ export const generateUserTokens = (user, res) => {
         maxAge: expiredTime,
         httpOnly: true, // prevent XSS attacks cross-site scripting attacks
         sameSite: "strict", // CSRF attacks cross-site request 
-        secure: process.env.NODE_ENV === "development"
+        secure: process.env.NODE_ENV === "production"
     })
 
     return token;
@@ -31,23 +31,23 @@ export function clearAuthCookie(res) {
 }
 
 // Takes the 10 digits typed after +880 and returns the full number, or null if invalid.
-export function formatPhone(digits) {
-    try {
-        const trimmed = typeof digits === "string" ? digits.trim() : "";
-        return /^1\d{9}$/.test(trimmed) ? `+880${trimmed}` : null;
-    } catch (error) {
-        console.error("Error formatting phone number in backend utils.js:", error);
-        return null;
-    }
+export function formatPhone(input) {
+  if (typeof input !== "string") return null;
 
+  // space আর dash বাদ দাও: "017 1234-5678" -> "01712345678"
+  const cleaned = input.replace(/[\s-]/g, "");
+
+  // ঐচ্ছিক prefix (+880 / 880 / 0), তারপর 1 দিয়ে শুরু ১০ ডিজিট
+  const match = cleaned.match(/^(?:\+?880|0)?(1\d{9})$/);
+
+  return match ? `+880${match[1]}` : null;
 }
 
 export function serializeUser(user) {
     try {
         return {
-
             _id: user._id,
-            name: user.name,
+            fullname: user.fullname,
             email: user.email,
             phone: user.phone,
             role: user.role,

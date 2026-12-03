@@ -9,7 +9,7 @@ export default function SignupForm( {onSubmit, onSwitch} ) {
       <h1 id="auth-title">Create your account</h1>
       <p className="form-intro">Sign up to get started.</p>
       <form onSubmit={onSubmit}>
-        <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
+        <label>Full name<input name="fullname" type="text" placeholder="Your full name" required /></label>
         <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
         <label>
           Phone number

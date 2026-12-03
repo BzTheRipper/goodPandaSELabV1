@@ -3,16 +3,25 @@ import User from "../models/user.model.js";
 import { formatPhone, generateUserTokens, clearAuthCookie, serializeUser } from "../lib/utils.js";
 
 const signupRoles = new Set(["customer", "restaurant_owner"]);
-const loginRoles = new Set(["customer", "restaurant_owner", "admin"]);
 
 // Registers customers and restaurant owners; admin accounts are provisioned separately.
 export async function signup(req, res) {
   try {
-    const { name, email, phone, password, role = "customer" } = req.body;
+    const { fullname, email, phone, password, role } = req.body;
 
-    if (!name?.trim() || !email || !phone || !password || !signupRoles.has(role)) {
+    if (!fullname?.trim() || !email || !phone || !password || !signupRoles.has(role)) {
       return res.status(400).json({ message: "All credentials are required" });
     }
+
+    if (
+      typeof fullname !== "string" || typeof email !== "string" ||
+      typeof phone !== "string" || typeof password !== "string" ||
+      !fullname.trim() || !email.trim() || !signupRoles.has(role)
+    ) {
+      return res.status(400).json({ message: "All credentials are required" });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
 
     const fullPhone = formatPhone(phone);
 
@@ -24,7 +33,7 @@ export async function signup(req, res) {
       return res.status(400).json({ message: "Password must be at least 6 characters." });
     }
 
-    if (await User.exists({ email: email })) {
+    if (await User.exists({ email: normalizedEmail })) {
       return res.status(409).json({ message: "An account with this email already exists." });
     }
 
@@ -33,7 +42,7 @@ export async function signup(req, res) {
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await User.create({ name: name.trim(), email: email, phone: fullPhone, passwordHash, role });
+    const user = await User.create({ fullname: fullname.trim(), email: normalizedEmail, phone: fullPhone, passwordHash: passwordHash, role: role });
     const token = generateUserTokens(user, res);
 
     res.status(201).json({
@@ -41,13 +50,16 @@ export async function signup(req, res) {
       fullname: user.fullname,
       email: user.email,
       profilepic: user.profilepic,
-      usertype: user.usertype,
+      usertype: user.role,
       success: true,
-      message: `Hello ${user.name}, your account has been created successfully.`
+      message: `Hello ${user.fullname}, your account has been created successfully.`
     });
 
   } catch (error) {
     console.log("Error in signup in backend auth.controller.js", error.message);
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "Email or phone already in use." });
+    }
     return res.status(500).json({ message: "Unable to create account." });
   }
 }
@@ -57,25 +69,29 @@ export async function login(req, res) {
   try {
     const { identity, password } = req.body;
 
+    if (typeof identity !== "string" || typeof password !== "string") {
+      return res.status(400).json({ message: "Identity and password are required." });
+    }
+
     var userByPhone = null;
     // Check if identity is an email
-    const userByEmail = await User.findOne({ email: identity });
-    if (!userByEmail)
-    { 
-      // A phone may be typed as 1712345678, 01712345678 or +8801712345678.
-      const fullPhone = formatPhone(identity.replace(/^(\+880|0)/, ""));
-      // Check if a user exists with the formatted phone number
-      userByPhone = await User.findOne({ phone: fullPhone });
-
+    const normalizedIdentity = identity.trim().toLowerCase();
+    const userByEmail = await User.findOne({ email: normalizedIdentity }).select("+passwordHash");
+    if (!userByEmail) {
+      const fullPhone = formatPhone(identity);
+      userByPhone = fullPhone
+        ? await User.findOne({ phone: fullPhone }).select("+passwordHash")
+        : null;
       if (!userByPhone) {
         return res.status(400).json({ message: "Invalid credentials" });
       }
     }
 
     const user = userByEmail || userByPhone;
+    if (!user) return res.status(400).json({ message: "Invalid credentials" });
 
     // Checking if the password is correct
-    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+    const isPasswordCorrect = await bcrypt.compare(password, user.passwordHash);
     if (!isPasswordCorrect) return res.status(400).json({ message: "Invalid credentials" })
 
     const token = generateUserTokens(user, res);
@@ -85,8 +101,8 @@ export async function login(req, res) {
       fullname: user.fullname,
       email: user.email,
       profilepic: user.profilepic,
-      usertype: user.usertype,
-      message: `Owh hellow ${user.name}, Weelcome, Loggedin successfully`
+      usertype: user.role,
+      message: `Owh hellow ${user.fullname}, Weelcome, Loggedin successfully`
     });
 
   } catch (error) {

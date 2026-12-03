@@ -4,24 +4,45 @@ import Dashboard from "./components/Dashboard";
 import LoginForm from "./components/LoginForm";
 import Navigation from "./components/Navigation";
 import SignupForm from "./components/SignupForm";
-import useMockAuthentication from "./hooks/useMockAuthentication";
-import axios from 'axios';
+import { axiosInstance } from "./lib/axiosAPI";
 import toast, { Toaster } from 'react-hot-toast';
 
 // Coordinates route-based authentication pages and the temporary client-side session.
 function App() {
-  const { isLoggedIn, role, logIn, logOut } = useMockAuthentication();
   const navigate = useNavigate();
   const location = useLocation();
-
+  const isLoggedIn = 1;
   // Completes the temporary client-side authentication flow and redirects to the dashboard.
+
+  const checkAuth = async () => {
+    try {
+      const res = await axiosInstance.get("/auth/check");
+      if (res.status === 200 && res.data.user) {
+        return true;
+      }
+    } catch (error) {
+      console.error("Error checking authentication:", error);
+    }
+    return false;
+  }
+
+  useEffect(() => {
+    const verifyAuth = async () => {
+      const authStatus = await checkAuth();
+      if (!authStatus) {
+        navigate("/login");
+      }
+    };
+    verifyAuth();
+  }, [navigate]);
+
   const handleSignupSubmit = async (event) => {
     try {
       event.preventDefault();
       console.log("Sign up form submitted");
       const signupFormData = new FormData(event.currentTarget);
       const data = {
-        name: signupFormData.get("name"),
+        fullname: signupFormData.get("fullname"),
         email: signupFormData.get("email"),
         phone: signupFormData.get("phone"),
         password: signupFormData.get("password"),
@@ -29,7 +50,7 @@ function App() {
       };
 
       // Send the signup data to the backend API
-      const res = await axios.post('http://localhost:5000/api/auth/signup', data)
+      const res = await axiosInstance.post("/auth/signup", data);
 
       navigate("/login");
       toast.success("Please log in");
@@ -39,7 +60,7 @@ function App() {
 
     } catch (error) {
       console.error("Error during signup:", error);
-      toast.error("Error during signup");
+      toast.error(error.response?.data?.message || "Error during signup");
     }
   };
 
@@ -52,7 +73,7 @@ function App() {
         password: loginFormData.get("password"),
         role: loginFormData.get("role"),
       };
-      const res = await axios.post('http://localhost:5000/api/auth/login', data);
+      const res = await axiosInstance.post("/auth/login", data);
       if (res.status === 200) {
         toast.success(res.data.message);
         navigate("/dashboard");
@@ -60,7 +81,7 @@ function App() {
 
     } catch (error) {
       console.error("Error during login:", error);
-      toast.error("Error during login");
+      toast.error(error.response?.data?.message || "Error during login");
     }
   };
 
@@ -102,7 +123,7 @@ function App() {
       <Route
         path="/dashboard"
         element={
-          isLoggedIn ? <Dashboard role={role} onLogout={handleLogout} /> : <Navigate to="/login" state={{ from: location }} replace />
+          isLoggedIn ? <Dashboard onLogout={handleLogout} /> : <Navigate to="/login" state={{ from: location }} replace />
         }
       />
       <Route path="*" element={<Navigate to="/login" replace />} />
