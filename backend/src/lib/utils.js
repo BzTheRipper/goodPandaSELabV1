@@ -21,13 +21,11 @@ export const generateUserTokens = (user, res) => {
 
 // Removes the browser session cookie during logout.
 export function clearAuthCookie(res) {
-    try {
-        res.cookie("jwt", "", { maxAge: 0 });
-        res.status(200).json({ message: "Logged out successfully" });
-    } catch (err) {
-        console.log("Error in backend logout auth.controller.js", err.message);
-        res.status(500).json({ message: "Internal Server Error" });
-    }
+    res.clearCookie("jwt", {
+        httpOnly: true,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production"
+    });
 }
 
 // Takes the 10 digits typed after +880 and returns the full number, or null if invalid.
