@@ -6,21 +6,23 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import http from "http";
 import { Server } from "socket.io";
-import User from "./models/user.model.js";
 import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
 
-const frontendPort = process.env.FRONTEND_PORT_ENV
-const backendPort = process.env.BACKEND_PORT_ENV
+const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
+const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+const frontendOrigin = process.env.FRONTEND_ORIGIN || `http://localhost:${frontendPort}`;
 
 const allowedOrigins = [
-  `http://localhost:${frontendPort}`,
+  frontendOrigin,
   `http://192.168.31.96:${frontendPort}`,
-  "https://goodpanda.onrender.com" // Update this if your URL changes
+  "https://goodpanda.onrender.com" // Update this if the URL changes
 ];
 
 const io = new Server(server, {
@@ -30,19 +32,21 @@ const io = new Server(server, {
   }
 });
 
-// Enables JSON request parsing and allows the Vite frontend to call the API.
+// Enables JSON request parsing
+// Allows the Vite frontend to call the API.
 app.use(cookieParser());
 app.use(express.json());
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use('/api/auth', authRoutes);
 
-// 3. PRODUCTION SETTINGS
+// PRODUCTION SETTINGS
+// Serves the built frontend
 if (process.env.NODE_ENV === "production") {
   // We are in backend/src/
   // ../ moves to backend/
   // ../../ moves to root/
-  const frontendPath = path.resolve(__dirname, "../../frontend/dist");
+  const frontendPath = path.resolve(currentDirectory, "../../frontend/dist");
 
   app.use(express.static(frontendPath));
 
@@ -51,7 +55,8 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-// 4. Listen on dynamic port
+// Listen on dynamic port
+// Starts the API and database connection on the configured port
 server.listen(backendPort, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${backendPort}`);
   connectDB();

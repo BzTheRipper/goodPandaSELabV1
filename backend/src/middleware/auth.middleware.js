@@ -3,20 +3,20 @@ import User from "../models/user.model.js";
 
 export const protectRoute = async (req, res, next) => {
     try {
-        // Taking cookies from frontend borrowser, and checking if the cookie is present or not, if not then return unauthorized
+        // If the token is not present in the cookies, return a 401 Unauthorized response
         const token = req.cookies.jwt;
 
         if (!token) {
-            return res.status(400).json({ message: "Unauthorized - No Token Provided" });
+            return res.status(401).json({ message: "Unauthorized - No token provided" });
         }
 
         const decode = jwt.verify(token, process.env.JWT_SECRET);
 
         if (!decode) {
-            return res.status(400).json({ message: "Unauthorized - Invalid Token" });
+            return res.status(401).json({ message: "Unauthorized - Invalid token" });
         }
 
-        const user = await User.findById(decode.userId).select("-password");
+        const user = await User.findById(decode.userId).select("-passwordHash");
 
         if (!user) {
             return res.status(404).json({ message: "User not found" });
@@ -26,8 +26,12 @@ export const protectRoute = async (req, res, next) => {
 
         next();
 
-    } catch (err) {
-        console.log("Error in protectRoute middleware: ", err.message);
-        res.status(500).json({ message: "Internal server error" });
+    } catch (error) {
+        if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
+            return res.status(401).json({ message: "Unauthorized - Invalid token" });
+        }
+
+        console.error("Error in protectRoute middleware:", error.message);
+        return res.status(500).json({ message: "Internal server error" });
     }
-}
+};
