@@ -1,136 +1,115 @@
-// App.jsx
-import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import Dashboard from "./components/Dashboard";
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import toast, { Toaster } from "react-hot-toast";
 import LoginForm from "./components/LoginForm";
 import Navigation from "./components/Navigation";
 import SignupForm from "./components/SignupForm";
-import { axiosInstance } from "./lib/axiosAPI";
-import toast, { Toaster } from 'react-hot-toast';
+import Dashboard from "./pages/Dashboard";
+import Landing from "./pages/Landing";
+import { checkSession, logIn, logOut, signUp } from "./services/authService";
 
-// Coordinates route-based authentication pages and the temporary client-side session.
 function App() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const isLoggedIn = 1;
-  // Completes the temporary client-side authentication flow and redirects to the dashboard.
+  const [session, setSession] = useState(undefined);
+  const [pending, setPending] = useState(false);
 
-  const checkAuth = async () => {
-    try {
-      const res = await axiosInstance.get("/auth/check");
-      if (res.status === 200 && res.data.user) {
-        return true;
-      }
-    } catch (error) {
-      console.error("Error checking authentication:", error);
-    }
-    return false;
-  }
-
+  // Restore the cookie session without overwriting a newer login or logout.
   useEffect(() => {
-    const verifyAuth = async () => {
-      const authStatus = await checkAuth();
-      if (!authStatus) {
-        navigate("/login");
+    const controller = new AbortController();
+    const restoreSession = (user) => {
+      if (!controller.signal.aborted) {
+        setSession((current) => current === undefined ? user : current);
       }
     };
-    verifyAuth();
-  }, [navigate]);
 
-  const handleSignupSubmit = async (event) => {
+    checkSession(controller.signal).then(restoreSession).catch(() => restoreSession(null));
+    return () => controller.abort();
+  }, []);
+
+  async function handleAuthenticationSubmit(event, authenticate, errorMessage) {
+    event.preventDefault();
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    setPending(true);
+
     try {
-      event.preventDefault();
-      console.log("Sign up form submitted");
-      const signupFormData = new FormData(event.currentTarget);
-      const data = {
-        fullname: signupFormData.get("fullname"),
-        email: signupFormData.get("email"),
-        phone: signupFormData.get("phone"),
-        password: signupFormData.get("password"),
-        role: signupFormData.get("role"),
-      };
-
-      // Send the signup data to the backend API
-      const res = await axiosInstance.post("/auth/signup", data);
-
-      navigate("/login");
-      toast.success("Please log in");
-      if (res.status === 201) {
-        toast.success(res.data.message);
-      }
-
+      const user = await authenticate(fields);
+      setSession({ role: user.usertype });
+      toast.success(user.message);
+      navigate("/dashboard");
     } catch (error) {
-      console.error("Error during signup:", error);
-      toast.error(error.response?.data?.message || "Error during signup");
+      toast.error(error.response?.data?.message || errorMessage);
+    } finally {
+      setPending(false);
     }
-  };
+  }
 
-  const handleLoginSubmit =  async(event) => {
+  async function handleLogout() {
+    setPending(true);
     try {
-      event.preventDefault();
-      const loginFormData = new FormData(event.currentTarget);
-      const data = {
-        identity: loginFormData.get("identifier"),
-        password: loginFormData.get("password"),
-        role: loginFormData.get("role"),
-      };
-      const res = await axiosInstance.post("/auth/login", data);
-      if (res.status === 200) {
-        toast.success(res.data.message);
-        navigate("/dashboard");
-      }
-
+      await logOut();
+      setSession(null);
+      navigate("/login", { replace: true });
     } catch (error) {
-      console.error("Error during login:", error);
-      toast.error(error.response?.data?.message || "Error during login");
+      toast.error(error.response?.data?.message || "Unable to log out.");
+    } finally {
+      setPending(false);
     }
-  };
+  }
 
-  // Clears the temporary session and returns the user to the login page.
-  const handleLogout = () => {
-    logOut();
-    navigate("/login");
-  };
+  // Both authentication routes share the public page layout.
+  function renderAuthenticationPage(form) {
+    return (
+      <main className="auth-page">
+        <Navigation />
+        {form}
+      </main>
+    );
+  }
 
-  // Wraps either authentication form in the shared public-page layout.
-  const renderAuthenticationPage = (form) => (
-    <main className="auth-page">
-      <Navigation>
-        <span className="status">
-          <span aria-hidden="true">●</span>
-        </span>
-      </Navigation>
-      {form}
-    </main>
-  );
+  function renderDashboard() {
+    if (session === undefined) {
+      return (
+        <main className="auth-page">
+          <p role="status">Checking your session…</p>
+        </main>
+      );
+    }
+
+    if (!session) {
+      return <Navigate to="/login" replace />;
+    }
+
+    return <Dashboard role={session.role} onLogout={handleLogout} pending={pending} />;
+  }
 
   return (
     <>
-    <Toaster position="top-center" />
-    <Routes>
-      <Route path="/" element={<Navigate to={isLoggedIn ? "/dashboard" : "/login"} replace />} />
-      <Route
-        path="/login"
-        element={renderAuthenticationPage(
-          <LoginForm onSubmit={handleLoginSubmit} onSwitch={() => navigate("/signup")} />,
-        )}
-      />
-      <Route
-        path="/signup"
-        element={renderAuthenticationPage(
-          <SignupForm onSubmit={handleSignupSubmit} onSwitch={() => navigate("/login")} />,
-        )}
-      />
-      <Route
-        path="/dashboard"
-        element={
-          isLoggedIn ? <Dashboard onLogout={handleLogout} /> : <Navigate to="/login" state={{ from: location }} replace />
-        }
-      />
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
+      <Toaster position="top-center" />
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route
+          path="/login"
+          element={renderAuthenticationPage(
+            <LoginForm
+              pending={pending}
+              onSubmit={(event) => handleAuthenticationSubmit(event, logIn, "Unable to log in.")}
+            />,
+          )}
+        />
+        <Route
+          path="/signup"
+          element={renderAuthenticationPage(
+            <SignupForm
+              pending={pending}
+              onSubmit={(event) => handleAuthenticationSubmit(event, signUp, "Unable to sign up.")}
+            />,
+          )}
+        />
+        <Route path="/dashboard" element={renderDashboard()} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
     </>
   );
 }
-
 
 export default App;
