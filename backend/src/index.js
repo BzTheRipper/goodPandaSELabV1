@@ -55,9 +55,15 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-// Listen on dynamic port
-// Starts the API and database connection on the configured port
-server.listen(backendPort, "0.0.0.0", () => {
-  console.log(`🚀 Server running on port ${backendPort}`);
-  connectDB();
-});
+// Connect to the database first; accept requests only once it is ready.
+// If the connection fails, explain why and stop instead of crashing later.
+connectDB()
+  .then(() => {
+    server.listen(backendPort, "0.0.0.0", () => {
+      console.log(`🚀 Server running on port ${backendPort}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Unable to start GoodPanda API:", error.message);
+    process.exitCode = 1;
+  });
