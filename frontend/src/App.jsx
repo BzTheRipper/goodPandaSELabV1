@@ -6,107 +6,38 @@ import Navigation from "./components/Navigation";
 import SignupForm from "./components/SignupForm";
 import Dashboard from "./pages/Dashboard";
 import Landing from "./pages/Landing";
+import {Loader2} from "lucide-react";
 import { checkSession, logIn, logOut, signUp } from "./services/authService";
+import {useAuthState} from "./store/useAuthStore"
 
 function App() {
   const navigate = useNavigate();
   const [session, setSession] = useState(undefined);
-  const [pending, setPending] = useState(false);
+  const {checkAuth, authUser, isCheckAuthUser} = useAuthState(); 
+  
 
-  // Restore the cookie session without overwriting a newer login or logout.
   useEffect(() => {
-    const controller = new AbortController();
-    const restoreSession = (user) => {
-      if (!controller.signal.aborted) {
-        setSession((current) => current === undefined ? user : current);
-      }
-    };
+    checkAuth();
+  }, [checkAuth])
 
-    checkSession(controller.signal).then(restoreSession).catch(() => restoreSession(null));
-    return () => controller.abort();
-  }, []);
-
-  async function handleAuthenticationSubmit(event, authenticate, errorMessage) {
-    event.preventDefault();
-    const fields = Object.fromEntries(new FormData(event.currentTarget));
-    setPending(true);
-
-    try {
-      const user = await authenticate(fields);
-      setSession({ role: user.usertype });
-      toast.success(user.message);
-      navigate("/dashboard");
-    } catch (error) {
-      toast.error(error.response?.data?.message || errorMessage);
-    } finally {
-      setPending(false);
-    }
-  }
-
-  async function handleLogout() {
-    setPending(true);
-    try {
-      await logOut();
-      setSession(null);
-      navigate("/login", { replace: true });
-    } catch (error) {
-      toast.error(error.response?.data?.message || "Unable to log out.");
-    } finally {
-      setPending(false);
-    }
-  }
-
-  // Both authentication routes share the public page layout.
-  function renderAuthenticationPage(form) {
+  if (isCheckAuthUser && !authUser) {
     return (
-      <main className="auth-page">
-        <Navigation />
-        {form}
-      </main>
-    );
-  }
-
-  function renderDashboard() {
-    if (session === undefined) {
-      return (
-        <main className="auth-page">
-          <p role="status">Checking your session…</p>
-        </main>
-      );
-    }
-
-    if (!session) {
-      return <Navigate to="/login" replace />;
-    }
-
-    return <Dashboard role={session.role} onLogout={handleLogout} pending={pending} />;
+      <div className="flex items-center justify-center h-screen bg-[#050a05]">
+        <Loader2 className='size-10 text-emerald-500 animate-spin' />
+        <span className="ml-2 text-emerald-500 font-semibold">Verifying session...</span>
+      </div>
+    )
   }
 
   return (
     <>
-      <Toaster position="top-center" />
+      <Toaster toastOptions={{
+          duration: 4000,
+        }}
+        position="top-center"
+        reverseOrder={false} />
       <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route
-          path="/login"
-          element={renderAuthenticationPage(
-            <LoginForm
-              pending={pending}
-              onSubmit={(event) => handleAuthenticationSubmit(event, logIn, "Unable to log in.")}
-            />,
-          )}
-        />
-        <Route
-          path="/signup"
-          element={renderAuthenticationPage(
-            <SignupForm
-              pending={pending}
-              onSubmit={(event) => handleAuthenticationSubmit(event, signUp, "Unable to sign up.")}
-            />,
-          )}
-        />
-        <Route path="/dashboard" element={renderDashboard()} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        
       </Routes>
     </>
   );
