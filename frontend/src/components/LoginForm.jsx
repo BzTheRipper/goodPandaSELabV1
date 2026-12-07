@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useAuthState } from "../store/useAuthStore";
@@ -6,15 +7,11 @@ function LoginForm() {
 
   const { login, isLoggingIn } = useAuthState();
   const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({
-    identity: "",
-    password: "",
-  });
 
+  // Keep the password out of React state.
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const success = login(formData);
+    login(Object.fromEntries(new FormData(e.currentTarget)));
   }
 
   return (
@@ -24,19 +21,16 @@ function LoginForm() {
         <label>
 
           Email or phone
-          <input name="identity" type="text" autoComplete="username" required
-            value={formData.identity} onChange={(e) => setFormData({ ...formData, identity: e.target.value })}
-          />
+          <input name="identity" type="text" autoComplete="username" required />
 
         </label>
         <label>
 
           Password
-          <input name="password" autoComplete="current-password" minLength={6} required type={showPassword ? "text" : "password"}
-            value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-          />
+          <input name="password" autoComplete="current-password" minLength={6} required type={showPassword ? "text" : "password"} />
           <button
             type="button"
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute inset-y-0 right-0 pr-3 flex items-center"
             onClick={() => setShowPassword(!showPassword)}
           >
