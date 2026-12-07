@@ -82,11 +82,6 @@ input:focus, select:focus { border-color: #4b8b73; box-shadow: 0 0 0 3px #4b8b73
 /* Role dashboards share the layout and use different accent colors. */
 .dashboard-page { background: radial-gradient(circle at 100% 0%, #e5f0df 0, transparent 32%), var(--surface); }
 .dashboard-content { max-width: 1130px; margin: 0 auto; padding: 85px 0 90px; }
-.dashboard-heading { display: flex; align-items: flex-start; gap: 22px; }
-.dashboard-icon { display: grid; width: 55px; height: 55px; flex: 0 0 auto; place-items: center; border-radius: 17px; color: #fff; background: var(--green); }
-.dashboard-icon svg { width: 27px; height: 27px; }
-.dashboard-heading h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
-.dashboard-heading .intro { max-width: 480px; margin: 17px 0 0; }
 .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
 .metric-card { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 95px; padding: 21px; border: 1px solid var(--line); border-radius: 15px; background: #fffefa; }
 .metric-card dt { color: var(--muted); font-size: .85rem; }
@@ -95,9 +90,7 @@ input:focus, select:focus { border-color: #4b8b73; box-shadow: 0 0 0 3px #4b8b73
 .workspace-card { min-height: 120px; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: #fffefa; }
 .workspace-card h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.03em; }
 .workspace-line { display: block; width: 44px; height: 3px; margin-top: 21px; border-radius: 3px; background: #8bbb8b; }
-.dashboard-owner .dashboard-icon { background: #de7659; }
 .dashboard-owner .workspace-line { background: #de7659; }
-.dashboard-admin .dashboard-icon { background: #536f9e; }
 .dashboard-admin .workspace-line { background: #7c94bb; }
 
 /* Responsive layouts and reduced-motion preference. */
@@ -118,9 +111,6 @@ input:focus, select:focus { border-color: #4b8b73; box-shadow: 0 0 0 3px #4b8b73
   .hero-art { min-height: 330px; transform: scale(.85); transform-origin: top center; margin-bottom: -45px; }
   .auth-card { padding: 30px 22px; }
   .dashboard-content { padding-top: 65px; }
-  .dashboard-heading { gap: 14px; }
-  .dashboard-icon { width: 45px; height: 45px; border-radius: 13px; }
-  .dashboard-heading h1 { font-size: 2.55rem; }
   .metric-grid { grid-template-columns: 1fr; margin-top: 35px; }
   .metric-card { min-height: 74px; }
   .workspace-grid { margin-top: 30px; }

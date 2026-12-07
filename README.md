@@ -5,7 +5,7 @@ GoodPandaV2 is a full-stack application with a React/Vite frontend and a separat
 ## Project structure
 
 - `frontend/` — React and Vite application.
-- `frontend/src/pages/` — public landing page and role-specific placeholder dashboard.
+- `frontend/src/pages/` — Public landing page, dashboard role selection in `Dashboard.jsx`, and placeholder pages in `admin/`, `customer/`, and `restaurant-owner/`. The placeholders share `frontend/src/components/DashboardLayout.jsx`.
 - `frontend/src/services/authService.js` — frontend authentication API requests.
 - `backend/` — Express API, MongoDB connection, and authentication routes.
 - `docker-compose.yml` — Runs the frontend and backend containers together.
