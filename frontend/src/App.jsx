@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import LoginForm from "./components/LoginForm";
-import Navigation from "./components/Navigation";
 import SignupForm from "./components/SignupForm";
-import Dashboard from "./pages/Dashboard";
 import Landing from "./pages/Landing";
-import {Loader2} from "lucide-react";
-import { checkSession, logIn, logOut, signUp } from "./services/authService";
-import {useAuthState} from "./store/useAuthStore"
+import { Loader2 } from "lucide-react";
+import { useAuthState } from "./store/useAuthStore"
+import CustomerPanel from "./pages/customer/CustomerPanel"
+import RestaurantOwnerPanel from "./pages/restaurant-owner/RestaurantOwnerPanel"
+import AdminPanel from "./pages/admin/AdminPanel"
 
 function App() {
-  const navigate = useNavigate();
   const [session, setSession] = useState(undefined);
-  const {checkAuth, authUser, isCheckAuthUser} = useAuthState(); 
-  
+  const { checkAuth, authUser, isCheckAuthUser } = useAuthState();
+
 
   useEffect(() => {
     checkAuth();
@@ -29,15 +28,85 @@ function App() {
     )
   }
 
+  const handleLandingPageWhileAuth = () => {
+    if (authUser) {
+      if (authUser.usertype == "customer") {
+        return <Navigate to="/customer_panel" />
+      }
+      else if (authUser.usertype == "restaurant_owner") {
+        return <Navigate to="/restaurant_owner_panel" />
+      }
+      else if (authUser.usertype == "admin") {
+        return <Navigate to="/admin_panel" />
+      }
+      else {
+        return <Landing />
+      }
+    }
+    else {
+      return <Landing />;
+    }
+
+  }
+
+  const handleSignupPageWhileAuth = () => {
+    if (authUser) {
+      if (authUser.usertype == "customer") {
+        return <Navigate to="/customer_panel" />
+      }
+      else if (authUser.usertype == "restaurant_owner") {
+        return <Navigate to="/restaurant_owner_panel" />
+      }
+      else if (authUser.usertype == "admin") {
+        return <Navigate to="/admin_panel" />
+      }
+      else {
+        return <SignupForm />;
+      }
+    }
+    else {
+      return <SignupForm />;
+    }
+  }
+
+  const handleLoginPageWhileAuth = () => {
+    if (authUser) {
+      if (authUser.usertype == "customer") {
+        return <Navigate to="/customer_panel" />
+      }
+      else if (authUser.usertype == "restaurant_owner") {
+        return <Navigate to="/restaurant_owner_panel" />
+      }
+      else if (authUser.usertype == "admin") {
+        return <Navigate to="/admin_panel" />
+      }
+      else {
+        return <LoginForm />;
+      }
+    }
+    else {
+      return <LoginForm />;
+    }
+  }
+
+
+
   return (
     <>
       <Toaster toastOptions={{
-          duration: 4000,
-        }}
+        duration: 4000,
+      }}
         position="top-center"
         reverseOrder={false} />
+
       <Routes>
-        
+        <Route path="/" element={handleLandingPageWhileAuth()} />
+        <Route path="/login" element={handleLoginPageWhileAuth()} />
+        <Route path="/signup" element={handleSignupPageWhileAuth()} />
+        <Route path="/customer_panel" element={authUser ? <CustomerPanel /> : handleLandingPageWhileAuth()} />
+        <Route path="/restaurant_owner_panel" element={authUser ? <RestaurantOwnerPanel /> : handleLandingPageWhileAuth()} />
+        <Route path="/admin_panel" element={authUser ? <AdminPanel /> : handleLandingPageWhileAuth()} />
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
   );

@@ -1,5 +1,7 @@
 import { Heart, Package, ReceiptText, Utensils } from "lucide-react";
 import PanelLayout from "../../components/PanelLayout";
+import { useAuthState } from "../../store/useAuthStore";
+import { Loader2 } from "lucide-react";
 
 const panel = {
   accent: "customer",
@@ -18,6 +20,17 @@ const panel = {
   ],
 };
 
-export default function CustomerPanel({ onLogout, pending }) {
-  return <PanelLayout panel={panel} onLogout={onLogout} pending={pending} />;
+export default function CustomerPanel() {
+  const { logout, isLoggingOut } = useAuthState();
+
+  if (isLoggingOut) {
+    return (
+      <div className="page-loader">
+        <Loader2 className="spin" />
+        <span>Logging out...</span>
+      </div>
+    );
+  }
+
+  return <PanelLayout panel={panel} onLogout={logout} pending={isLoggingOut} />;
 }

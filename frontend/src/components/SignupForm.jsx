@@ -1,10 +1,21 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useAuthState } from "../store/useAuthStore";
 
-function SignupForm({ onSubmit, pending }) {
+function SignupForm() {
+  const [showPassword, setShowPassword] = useState(false);
+  const {signup, isSigningUp} = useAuthState();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    signup(Object.fromEntries(new FormData(e.currentTarget)));
+  }
+
   return (
     <section className="auth-card" aria-labelledby="auth-title">
       <h1 id="auth-title">Create your account</h1>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={handleSubmit}>
         <label>
           Full name
           <input name="fullname" type="text" autoComplete="name" required />
@@ -31,7 +42,23 @@ function SignupForm({ onSubmit, pending }) {
         </label>
         <label>
           Password
-          <input name="password" type="password" autoComplete="new-password" minLength={6} required />
+          <div className="password-field">
+            <input
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              minLength={6}
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <EyeOff /> : <Eye />}
+            </button>
+          </div>
         </label>
         <label>
           Account type
@@ -40,8 +67,20 @@ function SignupForm({ onSubmit, pending }) {
             <option value="restaurant_owner">Restaurant owner</option>
           </select>
         </label>
-        <button className="button button-primary submit-button" type="submit" disabled={pending}>
-          {pending ? "Creating account…" : "Sign up"}
+        <button className="button button-primary submit-button" type="submit" disabled={isSigningUp}>
+          {
+            isSigningUp ?
+              (
+                <>
+                  <Loader2 className='size-5 animate-spin' />
+                  Signing Up...
+                </>
+              )
+              :
+              (
+                "SignUp"
+              )
+          }
         </button>
       </form>
       <p className="form-switch">

@@ -78,7 +78,11 @@ input:focus, select:focus { border-color: #4b8b73; box-shadow: 0 0 0 3px #4b8b73
 .submit-button { width: 100%; margin-top: 4px; }
 .form-switch { margin: 24px 0 0; color: var(--muted); text-align: center; font-size: .88rem; }
 .form-switch a { border: 0; padding: 0; color: #2f715a; background: transparent; font-weight: 700; cursor: pointer; }
-
+.password-field { position: relative; }
+.password-field input { padding-right: 46px; }
+.password-toggle { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; padding: 0 14px; border: 0; color: #8aa197; background: transparent; }
+.password-toggle:hover { color: var(--green); }
+.password-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: -4px; border-radius: 9px; }
 /* Customer uses the auth palette. Staff palettes are scoped to their panels. */
 .panel-page {
   --panel-accent: var(--green);

@@ -9,6 +9,7 @@ export const useAuthState = create((set, get) => ({
     isCheckAuthUser: true,
     isSigningUp: false,
     isLoggingIn: false,
+    isLoggingOut: false,
 
     checkAuth: async () =>{
         try{
@@ -48,6 +49,20 @@ export const useAuthState = create((set, get) => ({
             toast.error(err.response.data.message);
         } finally {
             set({ isLoggingIn: false })
+        }
+    },
+
+    logout: async () => {
+        set({isLoggingOut: true})
+        try {
+            const res = await axiosInstance.post("/auth/logout");
+            console.log(res);
+            toast.success("Logged Out Successfully!");
+            set({ authUser: null });
+        } catch (err) {
+            toast.error(err.response.data.message);
+        }finally {
+            set({ isLoggingOut: false })
         }
     },
     
