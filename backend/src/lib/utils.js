@@ -41,19 +41,15 @@ export function formatPhone(input) {
   return match ? `+880${match[1]}` : null;
 }
 
+// Builds the safe user object that signup, login and check all return, so the frontend sees one shape.
 export function serializeUser(user) {
-    try {
-        return {
-            _id: user._id,
-            fullname: user.fullname,
-            email: user.email,
-            phone: user.phone,
-            role: user.role,
-            profilepic: user.profilepic
-        };
-    } catch (error) {
-        console.error("Error serializing user in backend utils.js:", error);
-        return null;
-    }
+    return {
+        _id: user._id,
+        fullname: user.fullname,
+        email: user.email,
+        phone: user.phone,
+        profilepic: user.profilepic,
+        usertype: user.role
+    };
 }
 

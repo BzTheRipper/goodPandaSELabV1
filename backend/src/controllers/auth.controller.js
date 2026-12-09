@@ -46,11 +46,7 @@ export async function signup(req, res) {
     const token = generateUserTokens(user, res);
 
     res.status(201).json({
-      _id: user._id,
-      fullname: user.fullname,
-      email: user.email,
-      profilepic: user.profilepic,
-      usertype: user.role,
+      ...serializeUser(user),
       success: true,
       message: `Hello ${user.fullname}, your account has been created successfully.`
     });
@@ -97,11 +93,7 @@ export async function login(req, res) {
     const token = generateUserTokens(user, res);
 
     res.status(200).json({
-      _id: user._id,
-      fullname: user.fullname,
-      email: user.email,
-      profilepic: user.profilepic,
-      usertype: user.role,
+      ...serializeUser(user),
       message: `Owh hellow ${user.fullname}, Weelcome, Loggedin successfully`
     });
 
@@ -119,5 +111,5 @@ export function logout(req, res) {
 
 // Returns the authenticated user for clients restoring a session on startup.
 export function checkAuth(req, res) {
-  return res.json({ user: serializeUser(req.user) });
+  return res.json(serializeUser(req.user));
 }
