@@ -7,7 +7,8 @@ GoodPandaV2 is a full-stack application with a React/Vite frontend and a separat
 - `frontend/` — React and Vite application.
 - `frontend/src/pages/` — Public landing page, panel role selection in `Panel.jsx`, and placeholder pages in `admin/`, `customer/`, and `restaurant-owner/`. The placeholders share `frontend/src/components/PanelLayout.jsx`.
 - `frontend/src/services/authService.js` — frontend authentication API requests.
-- `backend/` — Express API, MongoDB connection, and authentication routes.
+- `backend/` — Express API, MongoDB connection, authentication and restaurant routes.
+- `docs/API.md` — **API guide for frontend work**: every endpoint, request and response examples, and how each field maps to the Figma design.
 - `docker-compose.yml` — Runs the frontend and backend containers together.
 - `AGENTS.md` — Repository conventions and instructions for coding agents.
 
@@ -25,6 +26,8 @@ npm run build
 
 ## Authentication API
 
+Full examples and error codes are in [docs/API.md](docs/API.md).
+
 | Endpoint | Request | Successful response |
 | --- | --- | --- |
 | `POST /api/auth/signup` | `fullname`, `email`, `phone`, `password`, `role` | `201` with the user object, `success`, and `message` |
@@ -35,6 +38,22 @@ npm run build
 The user object has the same top-level fields in all three responses: `_id`, `fullname`, `email`, `phone`, `profilepic`, and `usertype` (the account role). The frontend relies on `usertype` to open the right panel, including after a page reload.
 
 Signup accepts `customer` and `restaurant_owner`. Admin accounts are provisioned separately and use the same login endpoint. Phone numbers such as `1712345678`, `01712345678`, and `+8801712345678` are normalized to `+8801712345678`. Signup requires a unique email and phone number and a password of at least six characters.
+
+## Restaurant API
+
+Full examples, the restaurant object, and how each field maps to the Figma screens are in [docs/API.md](docs/API.md).
+
+| Endpoint | Who | Request | Successful response |
+| --- | --- | --- | --- |
+| `GET /api/restaurants` | Anyone | None | `200` with approved restaurants |
+| `GET /api/restaurants/:id` | Anyone | None | `200` with one approved restaurant |
+| `GET /api/restaurants/mine` | Restaurant owner | None | `200` with the owner's restaurant |
+| `POST /api/restaurants` | Restaurant owner | `name`, `address`, `phone`; optional `description`, `image`, `isOpen` | `201` with `restaurant` and `message` |
+| `PATCH /api/restaurants/mine` | Restaurant owner | Any of the create fields | `200` with `restaurant` and `message` |
+| `GET /api/restaurants/admin` | Admin | Optional `?status=pending\|approved\|rejected` | `200` with restaurants and their owners |
+| `PATCH /api/restaurants/:id/status` | Admin | `status`: `pending`, `approved` or `rejected` | `200` with `restaurant` and `message` |
+
+Each restaurant owner can have one restaurant. New restaurants start as `pending` and customers see them only after an admin approves them. Editing a rejected restaurant sends it back to `pending`. Owner and admin endpoints return `401` when not logged in and `403` for the wrong role. More fields from the Figma design (category, delivery time and fee, price level, rating) are planned and listed in [docs/API.md](docs/API.md#planned-fields-not-in-the-backend-yet).
 
 Passwords are stored as bcrypt hashes. Signup and login set an HTTP-only `jwt` cookie, which the browser sends with credentialed API requests.
 
@@ -78,7 +97,7 @@ After frontend changes, run `npm run build` from `frontend/`. After backend chan
 
 ## Documentation maintenance
 
-Keep this README and `AGENTS.md` updated periodically. Update them whenever project setup, structure, conventions, workflows, or user-facing behavior changes.
+Keep this README, `docs/API.md` and `AGENTS.md` updated periodically. Any backend change to an endpoint or a response field must update `docs/API.md` in the same commit. Update them whenever project setup, structure, conventions, workflows, or user-facing behavior changes.
 
 
 ## Product policies
