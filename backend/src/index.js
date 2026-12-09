@@ -1,7 +1,8 @@
+// Loads backend/.env into process.env. Must stay the first import so every other file sees the values.
+import "dotenv/config";
 import express from "express";
 import authRoutes from "./routes/auth.routes.js";
 import restaurantRoutes from "./routes/restaurant.routes.js";
-import dotenv from "dotenv";
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -9,8 +10,6 @@ import http from "http";
 import { Server } from "socket.io";
 import path from "path";
 import { fileURLToPath } from "url";
-
-dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
