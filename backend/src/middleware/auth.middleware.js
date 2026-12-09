@@ -10,16 +10,14 @@ export const protectRoute = async (req, res, next) => {
             return res.status(401).json({ message: "Unauthorized - No token provided" });
         }
 
+        // Throws if the token is fake or expired; the catch below turns that into a 401.
         const decode = jwt.verify(token, process.env.JWT_SECRET);
-
-        if (!decode) {
-            return res.status(401).json({ message: "Unauthorized - Invalid token" });
-        }
 
         const user = await User.findById(decode.userId).select("-passwordHash");
 
+        // The token is real but the account no longer exists, so treat it as logged out.
         if (!user) {
-            return res.status(404).json({ message: "User not found" });
+            return res.status(401).json({ message: "Unauthorized - Account no longer exists" });
         }
 
         req.user = user;

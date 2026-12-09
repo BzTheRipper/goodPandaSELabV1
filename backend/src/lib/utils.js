@@ -1,8 +1,6 @@
 import jwt from "jsonwebtoken";
-import dotenv from 'dotenv';
 
-
-dotenv.config();
+// Signs a 7-day login token and stores it in the HTTP-only "jwt" cookie.
 export const generateUserTokens = (user, res) => {
     const token = jwt.sign({ userId: user._id.toString(), role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" })
 

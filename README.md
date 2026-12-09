@@ -6,11 +6,11 @@ GoodPandaV2 is a full-stack application with a React/Vite frontend and a separat
 
 - `frontend/` — React and Vite application.
 - `frontend/src/pages/` — Public landing page, panel role selection in `Panel.jsx`, and placeholder pages in `admin/`, `customer/`, and `restaurant-owner/`. The placeholders share `frontend/src/components/PanelLayout.jsx`.
-- `frontend/src/services/authService.js` — frontend authentication API requests.
+- `frontend/src/store/useAuthStore.js` — frontend login state and authentication API requests (via `frontend/src/lib/axiosAPI.js`).
 - `backend/` — Express API, MongoDB connection, authentication and restaurant routes.
 - `docs/API.md` — **API guide for frontend work**: every endpoint, request and response examples, and how each field maps to the Figma design.
 - `docker-compose.yml` — Runs the frontend and backend containers together.
-- `AGENTS.md` — Repository conventions and instructions for coding agents.
+- `AGENTS.md` — Repository conventions and instructions for coding agents. It is git-ignored, so each developer keeps their own copy.
 
 ## Frontend development
 

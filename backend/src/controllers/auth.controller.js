@@ -9,14 +9,11 @@ export async function signup(req, res) {
   try {
     const { fullname, email, phone, password, role } = req.body;
 
-    if (!fullname?.trim() || !email || !phone || !password || !signupRoles.has(role)) {
-      return res.status(400).json({ message: "All credentials are required" });
-    }
-
+    // Every field must be text with something in it, and the role must be one that can sign up.
     if (
       typeof fullname !== "string" || typeof email !== "string" ||
       typeof phone !== "string" || typeof password !== "string" ||
-      !fullname.trim() || !email.trim() || !signupRoles.has(role)
+      !fullname.trim() || !email.trim() || !phone || !password || !signupRoles.has(role)
     ) {
       return res.status(400).json({ message: "All credentials are required" });
     }
