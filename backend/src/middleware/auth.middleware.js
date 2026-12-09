@@ -35,3 +35,19 @@ export const protectRoute = async (req, res, next) => {
         return res.status(500).json({ message: "Internal server error" });
     }
 };
+
+// Lets the request through only if the logged-in user has one of the given roles.
+// Use it after protectRoute, which sets req.user. Example: requireRole("admin")
+export const requireRole = (...allowedRoles) => {
+    return (req, res, next) => {
+        if (!req.user) {
+            return res.status(401).json({ message: "Unauthorized - Not logged in" });
+        }
+
+        if (!allowedRoles.includes(req.user.role)) {
+            return res.status(403).json({ message: "Forbidden - You are not allowed to do this" });
+        }
+
+        next();
+    };
+};
