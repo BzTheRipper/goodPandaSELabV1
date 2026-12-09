@@ -27,10 +27,12 @@ npm run build
 
 | Endpoint | Request | Successful response |
 | --- | --- | --- |
-| `POST /api/auth/signup` | `fullname`, `email`, `phone`, `password`, `role` | `201` with `_id`, `fullname`, `email`, `profilepic`, `usertype`, `success`, and `message` |
-| `POST /api/auth/login` | `identity` (email or phone) and `password` | `200` with `_id`, `fullname`, `email`, `profilepic`, `usertype`, and `message` |
-| `GET /api/auth/check` | Session cookie | `200` with `user` containing `_id`, `fullname`, `email`, `phone`, `profilepic`, and `role` |
+| `POST /api/auth/signup` | `fullname`, `email`, `phone`, `password`, `role` | `201` with the user object, `success`, and `message` |
+| `POST /api/auth/login` | `identity` (email or phone) and `password` | `200` with the user object and `message` |
+| `GET /api/auth/check` | Session cookie | `200` with the user object |
 | `POST /api/auth/logout` | None | `200` with `message` and a cleared session cookie |
+
+The user object has the same top-level fields in all three responses: `_id`, `fullname`, `email`, `phone`, `profilepic`, and `usertype` (the account role). The frontend relies on `usertype` to open the right panel, including after a page reload.
 
 Signup accepts `customer` and `restaurant_owner`. Admin accounts are provisioned separately and use the same login endpoint. Phone numbers such as `1712345678`, `01712345678`, and `+8801712345678` are normalized to `+8801712345678`. Signup requires a unique email and phone number and a password of at least six characters.
 
