@@ -1,7 +1,9 @@
 import { create } from "zustand"
 import { axiosInstance } from "../lib/axiosAPI.js"
 import toast from "react-hot-toast"
+import { io } from "socket.io-client";
 
+const BASE_URL = "http://localhost:5000";
 
 export const useAuthState = create((set, get) => ({
 
@@ -10,6 +12,8 @@ export const useAuthState = create((set, get) => ({
     isSigningUp: false,
     isLoggingIn: false,
     isLoggingOut: false,
+    userRole: null,
+    socket: null,
 
     checkAuth: async () =>{
         try{
@@ -29,6 +33,7 @@ export const useAuthState = create((set, get) => ({
         try{
             const res = await axiosInstance.post("/auth/signup", usersSignUpFormData);
             set({ authUser: res.data });
+            get().connectSocket();
             toast.success(res.data.message);
         }catch (err) {
             console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
@@ -43,6 +48,7 @@ export const useAuthState = create((set, get) => ({
         try{
             const res = await axiosInstance.post("/auth/login", usersLoginFromData);
             set({ authUser: res.data });
+            get().connectSocket();
             toast.success(res.data.message);
         }catch (err) {
             console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
@@ -57,6 +63,7 @@ export const useAuthState = create((set, get) => ({
         try {
             const res = await axiosInstance.post("/auth/logout");
             console.log(res);
+            get().disconnectSocket();
             toast.success("Logged Out Successfully!");
             set({ authUser: null });
         } catch (err) {
@@ -64,6 +71,31 @@ export const useAuthState = create((set, get) => ({
         }finally {
             set({ isLoggingOut: false })
         }
+    },
+
+    connectSocket: () => {
+        const {authUser, socket} = get();
+        if(!authUser || (socket && socket.connected)) return;
+
+        const newSocket = io(BASE_URL, {
+            query: { userId: authUser._id, role: authUser.usertype },
+            transports: ['websocket'],
+            reconnection: true,
+        });
+
+        newSocket.on("connect", () => console.log("✅ Socket Connected"));
+
+        newSocket.on("getOnlineUsers", (userIds) => {
+            set({ onlineUsers: userIds });
+        });
+
+        set({ socket: newSocket });
+    },
+
+    disconnectSocket: () => {
+        const { socket } = get();
+        if (socket.connected) socket.disconnect();
+
     },
     
 

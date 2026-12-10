@@ -6,31 +6,22 @@ import restaurantRoutes from "./routes/restaurant.routes.js";
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import http from "http";
 import { Server } from "socket.io";
 import path from "path";
 import { fileURLToPath } from "url";
+import {app, server} from "./lib/socket.js";
 
-const app = express();
-const server = http.createServer(app);
 
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
 const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const frontendOrigin = process.env.FRONTEND_ORIGIN || `http://localhost:${frontendPort}`;
+const frontendOrigin = `http://localhost:${frontendPort}`;
 
 const allowedOrigins = [
   frontendOrigin,
   `http://192.168.31.96:${frontendPort}`,
   "https://goodpanda.onrender.com" // Update this if the URL changes
 ];
-
-const io = new Server(server, {
-  cors: {
-    origin: allowedOrigins,
-    credentials: true
-  }
-});
 
 // Enables JSON request parsing
 // Allows the Vite frontend to call the API.
