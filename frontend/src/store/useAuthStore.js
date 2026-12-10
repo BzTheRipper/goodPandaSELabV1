@@ -14,6 +14,7 @@ export const useAuthState = create((set, get) => ({
     isLoggingOut: false,
     userRole: null,
     socket: null,
+    onlineUsers: [],
 
     checkAuth: async () =>{
         try{
