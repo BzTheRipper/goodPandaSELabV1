@@ -37,7 +37,7 @@ Full examples and error codes are in [docs/API.md](docs/API.md).
 
 The user object has the same top-level fields in all three responses: `_id`, `fullname`, `email`, `phone`, `profilepic`, and `usertype` (the account role). The frontend relies on `usertype` to open the right panel, including after a page reload.
 
-Signup accepts `customer` and `restaurant_owner`. Admin accounts are provisioned separately and use the same login endpoint. Phone numbers such as `1712345678`, `01712345678`, and `+8801712345678` are normalized to `+8801712345678`. Signup requires a unique email and phone number and a password of at least six characters.
+Signup accepts `customer` and `restaurant_owner`. Admin accounts are provisioned separately and use the same login endpoint. Phone numbers such as `1712345678`, `01712345678`, and `+8801712345678` are normalized to `+8801712345678`. Signup requires a full name of at most 100 characters, a valid and unique email, a unique phone number, and a password of at least six characters.
 
 ## Restaurant API
 
