@@ -4,6 +4,9 @@ import { formatPhone, generateUserTokens, clearAuthCookie, serializeUser } from 
 
 const signupRoles = new Set(["customer", "restaurant_owner"]);
 
+// A simple email shape check: something@something.something, with no spaces.
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 // Registers customers and restaurant owners; admin accounts are provisioned separately.
 export async function signup(req, res) {
   try {
@@ -18,7 +21,15 @@ export async function signup(req, res) {
       return res.status(400).json({ message: "All credentials are required" });
     }
 
+    if (fullname.trim().length > 100) {
+      return res.status(400).json({ message: "Full name must be 100 characters or less." });
+    }
+
     const normalizedEmail = email.trim().toLowerCase();
+
+    if (!emailPattern.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Enter a valid email address." });
+    }
 
     const fullPhone = formatPhone(phone);
 
@@ -52,6 +63,10 @@ export async function signup(req, res) {
     console.log("Error in signup in backend auth.controller.js", error.message);
     if (error.code === 11000) {
       return res.status(409).json({ message: "Email or phone already in use." });
+    }
+    // The database refused a value (a rule in user.model.js); that is bad input, not a server crash.
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: "Some account details are invalid." });
     }
     return res.status(500).json({ message: "Unable to create account." });
   }

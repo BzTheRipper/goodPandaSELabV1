@@ -54,7 +54,9 @@ Anyone. Creates a customer or restaurant owner and logs them in.
 { "fullname": "Alex Rahman", "email": "alex@example.com", "phone": "01712345678", "password": "secret1", "role": "customer" }
 ```
 
-`role` is `customer` or `restaurant_owner` (admins cannot sign up). Password is at least 6 characters.
+`role` is `customer` or `restaurant_owner` (admins cannot sign up). Full name is at most 100 characters. Email must look like `name@example.com` (it is saved in lowercase). Password is at least 6 characters.
+
+Possible `400` messages to show the user: `"All credentials are required"`, `"Full name must be 100 characters or less."`, `"Enter a valid email address."`, `"Enter the 10 digits after +880, starting with 1."`, `"Password must be at least 6 characters."`. `409` if the email or phone is already used.
 Returns `201` with the user object plus `success: true` and `message`.
 
 ### `POST /auth/login`
