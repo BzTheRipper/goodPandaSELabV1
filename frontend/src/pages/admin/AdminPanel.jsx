@@ -3,6 +3,7 @@ import PanelLayout from "../../components/PanelLayout";
 import { useAuthState } from "../../store/useAuthStore";
 import { Loader2 } from "lucide-react";
 
+
 const panel = {
   accent: "admin",
   title: "Admin panel",
@@ -14,14 +15,15 @@ const panel = {
     { label: "Orders today", icon: ClipboardList },
   ],
   sections: [
-    { id: "activity", label: "Activity", title: "Platform activity", description: "Review order volume and recent platform updates.", icon: Activity },
-    { id: "users", label: "Users", title: "User management", description: "Find customer and restaurant owner accounts.", icon: Users },
-    { id: "approvals", label: "Approvals", title: "Partner approvals", description: "Review applications from restaurants that want to join GoodPanda.", icon: Store },
+    { id: "activity", path: "/admin_panel/activity", label: "Activity", title: "Platform activity", description: "Review order volume and recent platform updates.", icon: Activity },
+    { id: "users", path: "/admin_panel/users", label: "Users", title: "User management", description: "Find customer and restaurant owner accounts.", icon: Users },
+    { id: "approvals", path: "/admin_panel/approvals", label: "Approvals", title: "Partner approvals", description: "Review applications from restaurants that want to join GoodPanda.", icon: Store },
   ],
 };
 
 export default function AdminPanel() {
   const { logout, isLoggingOut } = useAuthState();
+
 
   if (isLoggingOut) {
     return (

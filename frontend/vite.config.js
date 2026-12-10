@@ -5,9 +5,11 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    //babel({ presets: [reactCompilerPreset()] })
   ],
-  server:{
-    port: 3000
+  server: {
+    port: 3000,
+    host: true,                      // container-এর বাইরে থেকে access
+    watch: { usePolling: true },
   },
 })

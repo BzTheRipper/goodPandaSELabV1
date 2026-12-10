@@ -10,6 +10,10 @@ import CustomerPanel from "./pages/customer/CustomerPanel"
 import RestaurantOwnerPanel from "./pages/restaurant-owner/RestaurantOwnerPanel"
 import AdminPanel from "./pages/admin/AdminPanel"
 import CustomerPreview from "./preview/CustomerPreview"
+import Users from "./pages/admin/Users";
+import Approvals from "./pages/admin/Approvals";
+import Activity from "./pages/admin/Activity";
+
 
 function App() {
   const [session, setSession] = useState(undefined);
@@ -109,6 +113,9 @@ function App() {
         <Route path="/admin_panel" element={authUser ? <AdminPanel /> : handleLandingPageWhileAuth()} />
         {/* Figma design preview of the customer flow; static pages, no login needed. */}
         <Route path="/preview/*" element={<CustomerPreview />} />
+        <Route path="/admin_panel/users" element={<Users />} />
+        <Route path="/admin_panel/approvals" element={<Approvals />} />
+        <Route path="/admin_panel/activity" element={<Activity />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

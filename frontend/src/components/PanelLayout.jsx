@@ -1,7 +1,8 @@
 import { LayoutGrid, LogOut } from "lucide-react";
 import Navigation from "./Navigation";
+import { Link } from "react-router-dom";
 
-function PanelLayout({ panel, onLogout, pending }) {
+function PanelLayout({ panel, onLogout, pending, onSectionSelect }) {
   const { accent, title, description, icon: PanelIcon, metrics, sections } = panel;
 
   return (
@@ -11,8 +12,8 @@ function PanelLayout({ panel, onLogout, pending }) {
           <li>
             <a href="#overview"><LayoutGrid aria-hidden="true" />Overview</a>
           </li>
-          {sections.map(({ id, label }) => (
-            <li key={id}><a href={`#${id}`}>{label}</a></li>
+          {sections.map(({ id, label, path }) => (
+            <li key={id}><Link to={path}>{label}</Link></li>
           ))}
         </ul>
         <button className="button button-small panel-logout" type="button" onClick={onLogout} disabled={pending}>

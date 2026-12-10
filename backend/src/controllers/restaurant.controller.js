@@ -1,3 +1,4 @@
+//restaurant.controller.js
 import mongoose from "mongoose";
 import Restaurant from "../models/restaurant.model.js";
 import { formatPhone } from "../lib/utils.js";

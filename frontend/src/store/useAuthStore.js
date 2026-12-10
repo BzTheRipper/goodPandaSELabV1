@@ -16,27 +16,27 @@ export const useAuthState = create((set, get) => ({
     socket: null,
     onlineUsers: [],
 
-    checkAuth: async () =>{
-        try{
+    checkAuth: async () => {
+        try {
             const res = await axiosInstance.get("/auth/check");
-            set({authUser: res.data});
-            if(get().isCheckAuthUser === false && get().authUser) return;
-        }catch(error){
-            set({authUser: null});
+            set({ authUser: res.data });
+            if (get().isCheckAuthUser === false && get().authUser) return;
+        } catch (error) {
+            set({ authUser: null });
             console.log("Error in frontend/src/store/useAuthStore, checkAuth", error);
-        }finally{
-            set({isCheckAuthUser: false})
+        } finally {
+            set({ isCheckAuthUser: false })
         }
     },
 
-    signup: async(usersSignUpFormData) => {
+    signup: async (usersSignUpFormData) => {
         set({ isSigningUp: true })
-        try{
+        try {
             const res = await axiosInstance.post("/auth/signup", usersSignUpFormData);
             set({ authUser: res.data });
             get().connectSocket();
             toast.success(res.data.message);
-        }catch (err) {
+        } catch (err) {
             console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
             toast.error(err.response.data.message);
         } finally {
@@ -44,14 +44,14 @@ export const useAuthState = create((set, get) => ({
         }
     },
 
-    login: async(usersLoginFromData) => {
+    login: async (usersLoginFromData) => {
         set({ isLoggingIn: true })
-        try{
+        try {
             const res = await axiosInstance.post("/auth/login", usersLoginFromData);
             set({ authUser: res.data });
             get().connectSocket();
             toast.success(res.data.message);
-        }catch (err) {
+        } catch (err) {
             console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
             toast.error(err.response.data.message);
         } finally {
@@ -60,23 +60,21 @@ export const useAuthState = create((set, get) => ({
     },
 
     logout: async () => {
-        set({isLoggingOut: true})
+        set({ isLoggingOut: true })
         try {
             const res = await axiosInstance.post("/auth/logout");
-            console.log(res);
-            get().disconnectSocket();
             toast.success("Logged Out Successfully!");
-            set({ authUser: null });
         } catch (err) {
             toast.error(err.response.data.message);
-        }finally {
-            set({ isLoggingOut: false })
+        } finally {
+            get().disconnectSocket();
+            set({ authUser: null, isLoggingOut: false })
         }
     },
 
     connectSocket: () => {
-        const {authUser, socket} = get();
-        if(!authUser || (socket && socket.connected)) return;
+        const { authUser, socket } = get();
+        if (!authUser || socket) return;
 
         const newSocket = io(BASE_URL, {
             query: { userId: authUser._id, role: authUser.usertype },
@@ -88,16 +86,17 @@ export const useAuthState = create((set, get) => ({
 
         newSocket.on("getOnlineUsers", (userIds) => {
             set({ onlineUsers: userIds });
+            console.log(get().onlineUsers);
         });
 
         set({ socket: newSocket });
     },
 
     disconnectSocket: () => {
-        const { socket } = get();
-        if (socket.connected) socket.disconnect();
+        get().socket?.disconnect();
+        set({ socket: null, onlineUsers: [] });
 
     },
-    
+
 
 }))

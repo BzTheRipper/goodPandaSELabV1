@@ -1,0 +1,165 @@
+.msg-overlay {
+  --accent: #6d5dfc;
+  --accent-2: #e15ad6;
+  --ink: #1d1b2c;
+  --muted: #6b6a7b;
+  --line: #ecebf3;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 18, 35, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: msg-fade 0.2s ease;
+}
+
+.msg-box {
+  width: min(480px, 100%);
+  height: min(620px, 90vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 30px 80px rgba(20, 18, 35, 0.35),
+    0 0 60px rgba(109, 93, 252, 0.25);
+  overflow: hidden;
+  animation: msg-pop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* ---------- Header ---------- */
+.msg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(109, 93, 252, 0.1), rgba(225, 90, 214, 0.08));
+  border-bottom: 1px solid var(--line);
+}
+.msg-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.msg-avatar {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.msg-avatar img, .msg-avatar svg {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #f1f0f7;
+  object-fit: cover;
+  color: #a9a7bd;
+  box-sizing: border-box;
+}
+.msg-user-text { min-width: 0; }
+.msg-user-text h2 {
+  margin: 0; font-size: 16px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.msg-user-text span {
+  display: block; font-size: 13px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.msg-close {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border: none; border-radius: 50%;
+  background: #fff; color: var(--muted);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(29, 27, 44, 0.08);
+  transition: transform 0.2s, color 0.2s;
+}
+.msg-close:hover { color: var(--ink); transform: rotate(90deg); }
+
+/* ---------- Body ---------- */
+.msg-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px;
+  background: #faf9fd;
+}
+.msg-skel {
+  height: 38px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #ecebf3 25%, #f6f5fb 50%, #ecebf3 75%);
+  background-size: 200% 100%;
+  animation: msg-shimmer 1.4s infinite;
+}
+.msg-skel-left { align-self: flex-start; border-bottom-left-radius: 6px; }
+.msg-skel-right { align-self: flex-end; border-bottom-right-radius: 6px; }
+
+.msg-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.msg-bubble-me {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(109, 93, 252, 0.3);
+}
+
+/* ---------- Input ---------- */
+.msg-input-row {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.msg-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #faf9fd;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.msg-input-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(109, 93, 252, 0.15);
+}
+.msg-send {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border: none; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(109, 93, 252, 0.35);
+  transition: transform 0.15s, opacity 0.2s;
+}
+.msg-send:hover:not(:disabled) { transform: scale(1.06); }
+.msg-send:active:not(:disabled) { transform: scale(0.95); }
+.msg-send:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- Animations ---------- */
+@keyframes msg-fade { from { opacity: 0; } }
+@keyframes msg-pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@keyframes msg-shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .msg-overlay, .msg-box, .msg-skel { animation: none; }
+}
