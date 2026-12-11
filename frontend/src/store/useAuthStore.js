@@ -1,3 +1,4 @@
+// useAuthStore.js
 import { create } from "zustand"
 import { axiosInstance } from "../lib/axiosAPI.js"
 import toast from "react-hot-toast"
@@ -21,6 +22,7 @@ export const useAuthState = create((set, get) => ({
             const res = await axiosInstance.get("/auth/check");
             set({ authUser: res.data });
             if (get().isCheckAuthUser === false && get().authUser) return;
+            get().connectSocket();
         } catch (error) {
             set({ authUser: null });
             console.log("Error in frontend/src/store/useAuthStore, checkAuth", error);

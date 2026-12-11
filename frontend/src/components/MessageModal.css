@@ -116,6 +116,28 @@
   color: #fff;
   box-shadow: 0 6px 16px rgba(109, 93, 252, 0.3);
 }
+.msg-bubble-them {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.msg-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 75%;
+}
+.msg-item-me { align-self: flex-end; align-items: flex-end; }
+.msg-item-them { align-self: flex-start; align-items: flex-start; }
+
+.msg-item .msg-bubble { max-width: 100%; }
+
+.msg-meta {
+  padding: 0 6px;
+  font-size: 11px;
+  color: #a3a1b3;
+}
 
 /* ---------- Input ---------- */
 .msg-input-row {

@@ -13,6 +13,10 @@ import CustomerPreview from "./preview/CustomerPreview"
 import Users from "./pages/admin/Users";
 import Approvals from "./pages/admin/Approvals";
 import Activity from "./pages/admin/Activity";
+import Orders from "./pages/restaurant-owner/Orders";
+import Menu from "./pages/restaurant-owner/Menu";
+import Performance from "./pages/restaurant-owner/Performance";
+import Admins from "./pages/restaurant-owner/Admins";
 
 
 function App() {
@@ -116,6 +120,10 @@ function App() {
         <Route path="/admin_panel/users" element={<Users />} />
         <Route path="/admin_panel/approvals" element={<Approvals />} />
         <Route path="/admin_panel/activity" element={<Activity />} />
+        <Route path="/restaurant_owner_panel/orders" element={<Orders />} />
+        <Route path="/restaurant_owner_panel/menu" element={<Menu />} />
+        <Route path="/restaurant_owner_panel/performance" element={<Performance />} />
+        <Route path="/restaurant_owner_panel/admins" element={<Admins />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

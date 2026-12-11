@@ -1,3 +1,4 @@
+// socket.js
 import http from "http";
 import { Server } from "socket.io";
 import "dotenv/config";
@@ -26,19 +27,30 @@ export const io = new Server(server, {
 const userSocketMap = {};
 
 io.on("connection", (socket) => {
-    console.log("A user connected", socket.id);
+  console.log("A user connected", socket.id);
 
-    const userId = socket.handshake.query.userId;
-    if (userId) userSocketMap[userId] = socket.id;
+  const userId = socket.handshake.query.userId;
+  if (userId) {
+    socket.join(userId);
+    userSocketMap[userId] = socket.id;
+  }
 
-    console.log("User Socket Map value: ", userSocketMap);
+  socket.on("send-message", ({ to, text } = {}) => {
+    if (typeof to !== "string" || !to || typeof text !== "string" || !text.trim()) return;
+    io.to(to).emit("new-message", { from: userId, text: text.trim(), createdAt: Date.now() });
+    //console.log(`From Backends src/lib/socket.js\nTo:${to}.....Message:${text}`)
+  });
 
-    // Broadcast the events to all the connected clients (SENDING to the frontend/src/store/useAuthStore.connetSocket)
+
+
+  //console.log("User Socket Map value: ", userSocketMap);
+
+  // Broadcast the events to all the connected clients (SENDING to the frontend/src/store/useAuthStore.connetSocket)
+  io.emit("getOnlineUsers", Object.keys(userSocketMap));
+
+  socket.on("disconnect", () => {
+    console.log("A user disconnected", socket.id);
+    delete userSocketMap[userId];
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
-
-    socket.on("disconnect", () => {
-        console.log("A user disconnected", socket.id);
-        delete userSocketMap[userId];
-        io.emit("getOnlineUsers", Object.keys(userSocketMap));
-    })
+  })
 })

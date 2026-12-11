@@ -2,9 +2,12 @@
 // Loads backend/.env into process.env. Must stay the first import so every other file sees the values.
 import "dotenv/config";
 import express from "express";
+
 import authRoutes from "./routes/auth.routes.js";
 import restaurantRoutes from "./routes/restaurant.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import restaurantOwnerRoutes from "./routes/restaurant_owner.routes.js";
+
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -34,6 +37,7 @@ app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/admin', adminRoutes);
+app.use("/api/restaurant_owner", restaurantOwnerRoutes);
 
 // PRODUCTION SETTINGS
 // Serves the built frontend
