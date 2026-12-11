@@ -19,11 +19,10 @@ export const generateUserTokens = (user, res) => {
 
 // Removes the browser session cookie during logout.
 export function clearAuthCookie(res) {
-    res.cookie("jwt", token, {
+    res.clearCookie("jwt", {
         httpOnly: true,
         sameSite: "strict",
-        secure: process.env.NODE_ENV !== "development",
-        maxAge: 7 * 24 * 60 * 60 * 1000,
+        secure: process.env.NODE_ENV === "production",
     });
 }
 
