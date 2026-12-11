@@ -16,16 +16,15 @@ import path from "path";
 import { fileURLToPath } from "url";
 import {app, server} from "./lib/socket.js";
 
-
+const backendPort = process.env.PORT || process.env.BACKEND_PORT_ENV || "5000";
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
-const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const frontendOrigin = `http://localhost:${frontendPort}`;
 
 const allowedOrigins = [
   frontendOrigin,
   `http://192.168.31.96:${frontendPort}`,
-  "https://goodpanda.onrender.com" // Update this if the URL changes
+  "https://goodpandaselab.onrender.com" // Update this if the URL changes
 ];
 
 // Enables JSON request parsing

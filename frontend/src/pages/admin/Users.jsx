@@ -46,7 +46,7 @@ export default function Users() {
         getOwners();
     }, [getOwners]);
 
-    console.log(selectedOwner);
+    //console.log(selectedOwner);
 
     return (
         <div className="owners-page">

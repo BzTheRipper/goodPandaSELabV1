@@ -19,24 +19,25 @@ export const generateUserTokens = (user, res) => {
 
 // Removes the browser session cookie during logout.
 export function clearAuthCookie(res) {
-    res.clearCookie("jwt", {
+    res.cookie("jwt", token, {
         httpOnly: true,
         sameSite: "strict",
-        secure: process.env.NODE_ENV === "production"
+        secure: process.env.NODE_ENV !== "development",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 }
 
 // Takes the 10 digits typed after +880 and returns the full number, or null if invalid.
 export function formatPhone(input) {
-  if (typeof input !== "string") return null;
+    if (typeof input !== "string") return null;
 
-  // space আর dash বাদ দাও: "017 1234-5678" -> "01712345678"
-  const cleaned = input.replace(/[\s-]/g, "");
+    // space আর dash বাদ দাও: "017 1234-5678" -> "01712345678"
+    const cleaned = input.replace(/[\s-]/g, "");
 
-  // ঐচ্ছিক prefix (+880 / 880 / 0), তারপর 1 দিয়ে শুরু ১০ ডিজিট
-  const match = cleaned.match(/^(?:\+?880|0)?(1\d{9})$/);
+    // ঐচ্ছিক prefix (+880 / 880 / 0), তারপর 1 দিয়ে শুরু ১০ ডিজিট
+    const match = cleaned.match(/^(?:\+?880|0)?(1\d{9})$/);
 
-  return match ? `+880${match[1]}` : null;
+    return match ? `+880${match[1]}` : null;
 }
 
 // Builds the safe user object that signup, login and check all return, so the frontend sees one shape.
