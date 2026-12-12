@@ -55,6 +55,14 @@ Full examples, the restaurant object, and how each field maps to the Figma scree
 
 Each restaurant owner can have one restaurant. New restaurants start as `pending` and customers see them only after an admin approves them. Editing a rejected restaurant sends it back to `pending`. Owner and admin endpoints return `401` when not logged in and `403` for the wrong role. More fields from the Figma design (category, delivery time and fee, price level, rating) are planned and listed in [docs/API.md](docs/API.md#planned-fields-not-in-the-backend-yet).
 
+## Chat API
+
+Live chat uses Socket.io: the connection needs the `jwt` login cookie, and every message is saved in MongoDB before it is delivered. Details are in [docs/API.md](docs/API.md#chat-messages).
+
+| Endpoint | Who | Request | Successful response |
+| --- | --- | --- | --- |
+| `GET /api/messages/:userId` | Logged-in user | None | `200` with the chat between you and that user, oldest first |
+
 Passwords are stored as bcrypt hashes. Signup and login set an HTTP-only `jwt` cookie, which the browser sends with credentialed API requests.
 
 ## Backend development

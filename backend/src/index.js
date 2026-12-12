@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.routes.js";
 import restaurantRoutes from "./routes/restaurant.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import restaurantOwnerRoutes from "./routes/restaurant_owner.routes.js";
+import messageRoutes from "./routes/message.routes.js";
 
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
@@ -37,6 +38,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/admin', adminRoutes);
 app.use("/api/restaurant_owner", restaurantOwnerRoutes);
+app.use("/api/messages", messageRoutes);
 
 // PRODUCTION SETTINGS
 // Serves the built frontend
