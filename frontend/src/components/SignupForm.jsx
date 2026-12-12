@@ -7,9 +7,9 @@ function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
   const {signup, isSigningUp} = useAuthState();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    signup(Object.fromEntries(new FormData(e.currentTarget)));
+    await signup(Object.fromEntries(new FormData(e.currentTarget)));
   }
 
   return (

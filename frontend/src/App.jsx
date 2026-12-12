@@ -18,6 +18,7 @@ import Menu from "./pages/restaurant-owner/Menu";
 import Performance from "./pages/restaurant-owner/Performance";
 import Admins from "./pages/restaurant-owner/Admins";
 import NotFound from "./pages/NotFound";
+import AdminDronePage from "./pages/admin/AdminDronePage";
 
 
 function App() {
@@ -129,6 +130,7 @@ function App() {
         <Route path="/admin_panel/users" element={allowOnly("admin", <Users />)} />
         <Route path="/admin_panel/approvals" element={allowOnly("admin", <Approvals />)} />
         <Route path="/admin_panel/activity" element={allowOnly("admin", <Activity />)} />
+        <Route path="/admin_panel/drones" element={allowOnly("admin", <AdminDronePage />)} />
 
         {/* Restaurant owner */}
         <Route path="/restaurant_owner_panel" element={allowOnly("restaurant_owner", <RestaurantOwnerPanel />)} />

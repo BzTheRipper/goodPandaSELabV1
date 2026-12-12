@@ -36,13 +36,16 @@ function PanelLayout({ panel, onLogout, pending, onSectionSelect }) {
         <section className="panel-section" aria-labelledby="metrics-title">
           <h2 id="metrics-title">At a glance</h2>
           <dl className="metric-grid">
-            {metrics.map(({ label, icon: Icon }) => (
-              <div className="metric-card" key={label}>
-                <Icon className="panel-icon" aria-hidden="true" />
-                <dt>{label}</dt>
-                <dd aria-label="Data unavailable">—</dd>
-              </div>
-            ))}
+            {metrics.map(({ label, icon: Icon, path }) => {
+              const card = (
+                <div className="metric-card" key={label}>
+                  <Icon className="panel-icon" aria-hidden="true" />
+                  <dt>{label}</dt>
+                  <dd aria-label="Data unavailable">—</dd>
+                </div>
+              );
+              return path ? <Link to={path} key={label} style={{ color: "inherit", textDecoration: "none" }}>{card}</Link> : card;
+            })}
           </dl>
         </section>
 
