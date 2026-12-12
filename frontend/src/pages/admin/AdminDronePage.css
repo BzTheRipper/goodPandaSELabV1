@@ -49,3 +49,81 @@
 .drone-save:hover { background: #15803d; }
 
 @media (max-width: 520px) { .drone-fields { grid-template-columns: 1fr; } }
+
+/* ---------- Green theme (Users.css-এর বেগুনি রঙের জায়গায়) ---------- */
+.drones-green {
+  --accent: #16a34a;
+  --accent-2: #22c55e;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(22, 163, 74, 0.14), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(34, 197, 94, 0.12), transparent 60%),
+    #f5faf6;
+}
+.drones-green .owners-count { box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35); }
+.drones-green .owner-row-head { background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(34, 197, 94, 0.06)); }
+.drones-green .owners-list .owner-row:hover { background: #f6fbf7; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.14); }
+.drones-green .owner-badge { background: rgba(22, 163, 74, 0.1); }
+.drones-green .owner-avatar { box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28); }
+.drones-green .owner-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) max-content;
+}
+@media (max-width: 720px) {
+  .drones-green .owner-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.drones-header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* Row-এর বাটন */
+.drone-row-actions { display: flex; gap: 6px; flex-shrink: 0; justify-self: end; }
+.drone-act {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 10px; border-radius: 10px; cursor: pointer;
+  border: 1px solid #e3efe6; background: #fff; color: #4b5563; font-size: 13px;
+}
+.drone-act:hover { border-color: #16a34a; color: #16a34a; }
+.drone-act-control { background: #16a34a; border-color: #16a34a; color: #fff; }
+.drone-act-control:hover { background: #15803d; color: #fff; }
+.drone-act-danger:hover { border-color: #dc2626; color: #dc2626; }
+
+/* Details popup */
+.drone-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 4px; }
+.drone-details > div { padding: 10px 12px; border-radius: 12px; background: #f6fbf7; }
+.drone-details dt { font-size: 12px; color: #6b6a7b; }
+.drone-details dd { margin: 4px 0 0; font-weight: 600; word-break: break-word; }
+.drone-save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+.drone-password { position: relative; display: flex; }
+.drone-password input { width: 100%; padding-right: 40px; }
+.drone-password button {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: none; background: none; color: #6b6a7b; cursor: pointer; display: grid;
+}
+.drone-password button:hover { color: #16a34a; }
+
+.drone-pw-box { margin: 14px 0 4px; }
+.drone-pw-box .drone-password input {
+  padding: 10px 40px 10px 12px; border: 1px solid #e3efe6; border-radius: 10px;
+  background: #f6fbf7; font-size: 14px; outline: none;
+}
+
+@media (max-width: 900px) {
+  .drones-green .owner-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) max-content;
+  }
+  /* Size আর Added column লুকিয়ে বাটনের জন্য জায়গা ছাড়ো */
+  .drones-green .owner-row > :nth-child(3),
+  .drones-green .owner-row > :nth-child(4) { display: none; }
+}
+
+.drone-pw-ask { display: flex; flex-direction: column; gap: 8px; }
+.drone-pw-ask label { font-size: 13px; color: #6b6a7b; }
+.drone-pw-ask input,
+.drone-pw-shown input {
+  padding: 10px 12px; border: 1px solid #e3efe6; border-radius: 10px;
+  background: #f6fbf7; font-size: 14px; outline: none;
+}
+.drone-pw-ask input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
+.drone-pw-ask-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.drone-pw-shown { display: flex; gap: 8px; }
+.drone-pw-shown input { flex: 1; min-width: 0; font-family: monospace; }

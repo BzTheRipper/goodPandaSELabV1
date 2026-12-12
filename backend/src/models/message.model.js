@@ -1,3 +1,4 @@
+// message.model.js
 import mongoose from "mongoose";
 
 // One chat message sent from one user to another. Saved so chat history survives a refresh.

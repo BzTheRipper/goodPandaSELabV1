@@ -8,6 +8,8 @@ const droneSchema = new mongoose.Schema(
 
     // আসল password না, bcrypt দিয়ে hash করে রাখবে (user-এর মতো)
     passwordHash: { type: String, required: true, select: false },
+    
+    passwordEncrypted: { type: String, select: false },
 
     type: { type: String, required: true, trim: true },          // যেমন "Quadcopter", "Hexacopter"
 
@@ -23,8 +25,11 @@ const droneSchema = new mongoose.Schema(
 
     profilepic: { type: String, default: "" },
 
+    maxAltitude: { type: Number, min: 0, default: 0 },   // মিটার
+
     // যাদের এই drone চালানোর অনুমতি আছে, তাদের User id-র list
     accessUsers: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+
   },
   { timestamps: true }
 );
