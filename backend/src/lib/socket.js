@@ -1,8 +1,12 @@
 // socket.js
 import http from "http";
 import { Server } from "socket.io";
-import "dotenv/config";
 import express from "express";
+import cookieParser from "cookie-parser";
+import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
+import User from "../models/user.model.js";
+import Message from "../models/message.model.js";
 
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
 const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
@@ -24,21 +28,55 @@ export const io = new Server(server, {
   }
 });
 
+// Reads the cookies of every socket connection, so the check below can find the "jwt" login cookie.
+io.engine.use(cookieParser());
+
+// Lets a socket connect only if its login cookie is valid, like protectRoute does for normal requests.
+io.use(async (socket, next) => {
+  try {
+    const token = socket.request.cookies?.jwt;
+    if (!token) return next(new Error("Unauthorized - No token provided"));
+
+    // Throws if the token is fake or expired; the catch below refuses the connection.
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await User.findById(decoded.userId);
+    if (!user) return next(new Error("Unauthorized - Account no longer exists"));
+
+    socket.user = user;
+    next();
+  } catch (error) {
+    next(new Error("Unauthorized - Invalid token"));
+  }
+});
+
 const userSocketMap = {};
 
 io.on("connection", (socket) => {
   console.log("A user connected", socket.id);
 
-  const userId = socket.handshake.query.userId;
-  if (userId) {
-    socket.join(userId);
-    userSocketMap[userId] = socket.id;
-  }
+  // The user id now comes from the checked login cookie, not from what the browser claims.
+  const userId = socket.user._id.toString();
+  socket.join(userId);
+  userSocketMap[userId] = socket.id;
 
-  socket.on("send-message", ({ to, text } = {}) => {
-    if (typeof to !== "string" || !to || typeof text !== "string" || !text.trim()) return;
-    io.to(to).emit("new-message", { from: userId, text: text.trim(), createdAt: Date.now() });
-    //console.log(`From Backends src/lib/socket.js\nTo:${to}.....Message:${text}`)
+  // Saves the message in MongoDB, then delivers it to the receiver if they are online.
+  socket.on("send-message", async ({ to, text } = {}) => {
+    if (typeof to !== "string" || !mongoose.isValidObjectId(to)) return;
+    if (typeof text !== "string" || !text.trim()) return;
+
+    try {
+      const message = await Message.create({ from: userId, to, text });
+
+      io.to(to).emit("new-message", {
+        _id: message._id.toString(),
+        from: userId,
+        text: message.text,
+        createdAt: message.createdAt.getTime()
+      });
+    } catch (error) {
+      console.error("Error saving message in socket.js:", error.message);
+    }
   });
 
 
