@@ -17,6 +17,7 @@ import Orders from "./pages/restaurant-owner/Orders";
 import Menu from "./pages/restaurant-owner/Menu";
 import Performance from "./pages/restaurant-owner/Performance";
 import Admins from "./pages/restaurant-owner/Admins";
+import NotFound from "./pages/NotFound";
 
 
 function App() {
@@ -36,6 +37,12 @@ function App() {
       </div>
     )
   }
+
+  const allowOnly = (role, page) => {
+    if (!authUser) return <Navigate to="/login" replace />;   // login করেনি
+    if (authUser.usertype !== role) return <NotFound />;      // role মেলে না
+    return page;
+  };
 
   const handleLandingPageWhileAuth = () => {
     if (authUser) {
@@ -112,19 +119,25 @@ function App() {
         <Route path="/" element={handleLandingPageWhileAuth()} />
         <Route path="/login" element={handleLoginPageWhileAuth()} />
         <Route path="/signup" element={handleSignupPageWhileAuth()} />
-        <Route path="/customer_panel" element={authUser ? <CustomerPanel /> : handleLandingPageWhileAuth()} />
-        <Route path="/restaurant_owner_panel" element={authUser ? <RestaurantOwnerPanel /> : handleLandingPageWhileAuth()} />
-        <Route path="/admin_panel" element={authUser ? <AdminPanel /> : handleLandingPageWhileAuth()} />
-        {/* Figma design preview of the customer flow; static pages, no login needed. */}
         <Route path="/preview/*" element={<CustomerPreview />} />
-        <Route path="/admin_panel/users" element={<Users />} />
-        <Route path="/admin_panel/approvals" element={<Approvals />} />
-        <Route path="/admin_panel/activity" element={<Activity />} />
-        <Route path="/restaurant_owner_panel/orders" element={<Orders />} />
-        <Route path="/restaurant_owner_panel/menu" element={<Menu />} />
-        <Route path="/restaurant_owner_panel/performance" element={<Performance />} />
-        <Route path="/restaurant_owner_panel/admins" element={<Admins />} />
-        <Route path="*" element={<Navigate to="/" />} />
+
+        {/* Customer */}
+        <Route path="/customer_panel" element={allowOnly("customer", <CustomerPanel />)} />
+
+        {/* Admin */}
+        <Route path="/admin_panel" element={allowOnly("admin", <AdminPanel />)} />
+        <Route path="/admin_panel/users" element={allowOnly("admin", <Users />)} />
+        <Route path="/admin_panel/approvals" element={allowOnly("admin", <Approvals />)} />
+        <Route path="/admin_panel/activity" element={allowOnly("admin", <Activity />)} />
+
+        {/* Restaurant owner */}
+        <Route path="/restaurant_owner_panel" element={allowOnly("restaurant_owner", <RestaurantOwnerPanel />)} />
+        <Route path="/restaurant_owner_panel/orders" element={allowOnly("restaurant_owner", <Orders />)} />
+        <Route path="/restaurant_owner_panel/menu" element={allowOnly("restaurant_owner", <Menu />)} />
+        <Route path="/restaurant_owner_panel/performance" element={allowOnly("restaurant_owner", <Performance />)} />
+        <Route path="/restaurant_owner_panel/admins" element={allowOnly("restaurant_owner", <Admins />)} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
