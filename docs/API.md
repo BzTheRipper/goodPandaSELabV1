@@ -175,3 +175,29 @@ Admin. Approve or reject:
 ```
 
 `status` is `approved`, `rejected` or `pending`. Returns `200` with `{ restaurant, message }`.
+
+---
+
+## Chat messages
+
+Messages travel live over Socket.io and are also saved in MongoDB, so history survives a refresh.
+
+### Live chat (Socket.io)
+
+- **Connecting:** the socket must be opened while logged in. The server reads the `jwt` login cookie and refuses the connection without a valid one. It takes the user's id from the cookie; the `userId` in the connection query is no longer used.
+- **Send:** `socket.emit("send-message", { to: "<receiver user id>", text: "hi" })`. The message is saved, then delivered. Empty text or an invalid id is ignored.
+- **Receive:** `socket.on("new-message", (message) => ...)`. `message` is `{ _id, from, text, createdAt }`, where `createdAt` is a number (milliseconds).
+- **Online users:** `socket.on("getOnlineUsers", (userIds) => ...)`.
+
+### `GET /messages/:userId`
+
+Logged-in user. The whole chat between you and the user `:userId`, oldest first:
+
+```json
+[
+  { "_id": "...", "from": "<my id>", "to": "<their id>", "text": "hi", "createdAt": 1797088551090 },
+  { "_id": "...", "from": "<their id>", "to": "<my id>", "text": "hello", "createdAt": 1797088600000 }
+]
+```
+
+A message is yours when `from` equals your own `_id`. Call this when a chat opens, then add live `new-message` events to the list. `400` for an invalid id, `401` when not logged in.
