@@ -5,26 +5,49 @@ import { X, Send, UserCircle } from "lucide-react";
 import "./MessageModal.css";
 import { useSocketState } from "../store/useSocketStore";
 import { useAuthState } from "../store/useAuthStore";
+import { axiosInstance } from "../lib/axiosAPI";
 
 export default function MessageModal({ user, onClose }) {
   const [text, setText] = useState("");
   const [sent, setSent] = useState([]);
+  const [history, setHistory] = useState([]);
+  const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const inputRef = useRef(null);
   const endRef = useRef(null);
   const { sendMessage, getMessage, messages } = useSocketState();
+  const { authUser } = useAuthState();
 
   useEffect(() => {
     getMessage();
   }, [getMessage]);
 
-  const received = messages.filter((m) => m.from === user._id);
-  const { authUser } = useAuthState();
+  // Loads the saved chat with this user from the database when the popup opens.
+  useEffect(() => {
+    setIsLoadingHistory(true);
+    axiosInstance
+      .get(`/messages/${user._id}`)
+      .then((res) => setHistory(res.data))
+      .catch((error) => console.log("Error loading chat history in MessageModal", error))
+      .finally(() => setIsLoadingHistory(false));
+  }, [user._id]);
 
-  // দুই list মিশিয়ে সময় অনুযায়ী সাজানো
+  const received = messages.filter((m) => m.from === user._id);
+
+  // Old messages from the database + live received + just sent, sorted by time.
+  // A message can be both in history and in the live list, so keep only one copy per _id.
+  const seenIds = new Set();
   const chat = [
+    ...history.map((m) => ({ ...m, mine: m.from === authUser?._id })),
     ...received.map((m) => ({ ...m, mine: false })),
     ...sent.map((m) => ({ ...m, mine: true })),
-  ].sort((a, b) => a.createdAt - b.createdAt);
+  ]
+    .filter((m) => {
+      if (!m._id) return true;
+      if (seenIds.has(m._id)) return false;
+      seenIds.add(m._id);
+      return true;
+    })
+    .sort((a, b) => a.createdAt - b.createdAt);
 
   const formatTime = (t) =>
     new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -79,15 +102,17 @@ export default function MessageModal({ user, onClose }) {
         </header>
 
         <div className="msg-body">
-          {/* Skeleton: পরে আসল message এলে এখানে বসবে */}
-          <div className="msg-skel msg-skel-left" style={{ width: "55%" }} />
-          <div className="msg-skel msg-skel-left" style={{ width: "38%" }} />
-          <div className="msg-skel msg-skel-right" style={{ width: "48%" }} />
-          <div className="msg-skel msg-skel-left" style={{ width: "62%" }} />
-          <div className="msg-skel msg-skel-right" style={{ width: "30%" }} />
+          {/* Grey placeholder bubbles, only while the old messages are loading */}
+          {isLoadingHistory && (
+            <>
+              <div className="msg-skel msg-skel-left" style={{ width: "55%" }} />
+              <div className="msg-skel msg-skel-left" style={{ width: "38%" }} />
+              <div className="msg-skel msg-skel-right" style={{ width: "48%" }} />
+            </>
+          )}
 
           {chat.map((m, i) => (
-            <div key={i} className={`msg-item ${m.mine ? "msg-item-me" : "msg-item-them"}`}>
+            <div key={m._id || m.id || i} className={`msg-item ${m.mine ? "msg-item-me" : "msg-item-them"}`}>
               <span className="msg-meta">
                 {m.mine ? authUser?.fullname || "You" : user.fullname} · {formatTime(m.createdAt)}
               </span>
