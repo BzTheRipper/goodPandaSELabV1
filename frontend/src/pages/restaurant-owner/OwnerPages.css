@@ -204,3 +204,48 @@
   .op-order { grid-template-columns: 1fr; }
   .op-order-side { justify-items: start; }
 }
+
+/* ---------- Contact admins page ----------
+   That page borrows the admin Users styles (purple). The "owner-theme" class
+   swaps in the owner colors, only on the owner's page. */
+.owners-page.owner-theme {
+  --accent: #93452e;
+  --accent-2: #b8603f;
+  --ink: #4b2e25;
+  --muted: #745347;
+  --card: #fffdfa;
+  --line: #eeddd2;
+  background: radial-gradient(circle at 85% 0%, #f7e3d7 0, transparent 35%), #faf5f0;
+}
+.owner-theme .owners-back { box-shadow: 0 2px 8px #93452e12; }
+.owner-theme .owners-count { box-shadow: 0 10px 30px #93452e40; }
+.owner-theme .owners-table { box-shadow: 0 14px 40px #93452e0f; }
+.owner-theme .owner-row-head { background: #f7e3d7; }
+.owner-theme .owners-list .owner-row:hover { background: #fdf6f1; box-shadow: 0 6px 18px #93452e1a; }
+.owner-theme .owner-badge { background: #f7e3d7; }
+.owner-theme .owner-avatar { box-shadow: 0 4px 12px #93452e33; }
+.owner-theme .owner-avatar img,
+.owner-theme .owner-avatar svg { background: #f6ebe3; color: #c9a999; }
+.owner-theme .skeleton { background: linear-gradient(90deg, #f3e6dd 25%, #fbf4ef 50%, #f3e6dd 75%); background-size: 200% 100%; }
+.owner-theme .owners-empty { background: #fffdfa99; }
+
+/* The chat popup opened from Contact admins (MessageModal with theme="owner"). */
+.msg-overlay.msg-theme-owner {
+  --accent: #93452e;
+  --accent-2: #b8603f;
+  --ink: #4b2e25;
+  --muted: #745347;
+  --line: #eeddd2;
+  background: #2e1a1359;
+}
+.msg-theme-owner .msg-box { box-shadow: 0 30px 80px #2e1a1359, 0 0 60px #93452e33; }
+.msg-theme-owner .msg-header { background: #f7e3d7; }
+.msg-theme-owner .msg-avatar img,
+.msg-theme-owner .msg-avatar svg { background: #f6ebe3; color: #c9a999; }
+.msg-theme-owner .msg-body,
+.msg-theme-owner .msg-input-row input { background: #fdf8f4; }
+.msg-theme-owner .msg-skel { background: linear-gradient(90deg, #f3e6dd 25%, #fbf4ef 50%, #f3e6dd 75%); background-size: 200% 100%; }
+.msg-theme-owner .msg-meta { color: #b4978a; }
+.msg-theme-owner .msg-bubble-me { box-shadow: 0 6px 16px #93452e4d; }
+.msg-theme-owner .msg-input-row input:focus { box-shadow: 0 0 0 4px #93452e26; }
+.msg-theme-owner .msg-send { box-shadow: 0 6px 16px #93452e59; }
