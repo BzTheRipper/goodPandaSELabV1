@@ -15,10 +15,12 @@ export const useSocketState = create((set, get) => ({
     if (!socket) return;
 
     socket.off("new-message");            // remove the old listener if there is one, so messages aren't stored twice
-    socket.on("new-message", ({ from, text, createdAt }) => {
+    // Keep _id too: the chat popup uses it to avoid showing a message twice
+    // (once from the saved history and once from this live list).
+    socket.on("new-message", ({ _id, from, text, createdAt }) => {
       //console.log(`📩 From: ${from} | Message: ${text}`);
       set((state) => ({
-        messages: [...state.messages, { from, text, createdAt }],
+        messages: [...state.messages, { _id, from, text, createdAt }],
       }));
     });
   },
