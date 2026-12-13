@@ -5,6 +5,7 @@ import { ArrowLeft, Mail, Phone, CalendarDays, UserCircle, ShieldCheck } from "l
 import { useOwnerState } from "../../store/useOwnerStore";
 import MessageModal from "../../components/MessageModal";
 import "../admin/Users.css";
+import "./OwnerPages.css";
 
 function Avatar({ src, name }) {
   const [broken, setBroken] = useState(false);
@@ -45,7 +46,7 @@ export default function Admins() {
   }, [getAdmins]);
 
   return (
-    <div className="owners-page">
+    <div className="owners-page owner-theme">
       <div className="owners-container">
         <Link to="/restaurant_owner_panel" className="owners-back">
           <ArrowLeft size={16} /> Back to panel
@@ -120,7 +121,7 @@ export default function Admins() {
       </div>
 
       {selectedAdmin && (
-        <MessageModal chatId={selectedAdmin._id} user={selectedAdmin} onClose={() => setSelectedAdmin(null)} />
+        <MessageModal chatId={selectedAdmin._id} user={selectedAdmin} onClose={() => setSelectedAdmin(null)} theme="owner" />
       )}
     </div>
   );

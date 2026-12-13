@@ -7,7 +7,8 @@ import { useSocketState } from "../store/useSocketStore";
 import { useAuthState } from "../store/useAuthStore";
 import { axiosInstance } from "../lib/axiosAPI";
 
-export default function MessageModal({ user, onClose }) {
+// theme (optional): "owner" gives the popup the restaurant owner colors.
+export default function MessageModal({ user, onClose, theme }) {
   const [text, setText] = useState("");
   const [sent, setSent] = useState([]);
   const [history, setHistory] = useState([]);
@@ -78,7 +79,7 @@ export default function MessageModal({ user, onClose }) {
   };
 
   return createPortal(
-    <div className="msg-overlay" onMouseDown={onClose}>
+    <div className={`msg-overlay ${theme ? `msg-theme-${theme}` : ""}`} onMouseDown={onClose}>
       <div
         className="msg-box"
         role="dialog"
