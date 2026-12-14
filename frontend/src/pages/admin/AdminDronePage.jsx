@@ -1,11 +1,22 @@
 // AdminDronePage.jsx
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
-import { Plus, X, ImagePlus, ArrowLeft, Plane, Clock, Ruler, CalendarDays, Pencil, Trash2, Gamepad2, Eye, EyeOff, KeyRound } from "lucide-react";
+import {
+    Plus, X, ImagePlus, ArrowLeft, Plane, Clock, Ruler, CalendarDays,
+    Pencil, Trash2, Gamepad2, Eye, EyeOff, KeyRound,
+    Maximize, BatteryMedium, MoveVertical, Gauge,
+} from "lucide-react";
 import "./Users.css";
 import "./AdminDronePage.css";
 import { useDroneState } from "../../store/useDroneStore";
+import { useAuthState } from "../../store/useAuthStore";
+import ControlOverlay from "../../components/ControlOverlay";
+import { getDroneStatus, STATUS_LABEL } from "../../lib/droneStatus";
+import { MapContainer, TileLayer } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import { MAP_MODES, DEFAULT_CENTER } from "../../lib/mapModes";
+
 
 const emptyForm = {
     name: "", email: "", password: "", type: "",
@@ -52,6 +63,25 @@ function useCloseOnEscape(onClose) {
 
 const formatDate = (date) =>
     date ? new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
+
+const fmt = (v, digits = 1, unit = "") =>
+    v === undefined || v === null || Number.isNaN(Number(v)) ? "—" : `${Number(v).toFixed(digits)}${unit}`;
+
+function BatteryIndicator({ value }) {
+    const has = value !== undefined && value !== null;
+    const v = has ? Math.max(0, Math.min(100, value)) : 0;
+    const tone = !has ? "is-none" : v >= 50 ? "is-green" : v >= 30 ? "is-yellow" : "is-red";
+
+    return (
+        <span className={`bat ${tone}`} title={has ? `${Math.round(v)}%` : "No data"}>
+            <span className="bat-body">
+                <span className="bat-fill" style={{ width: `${v}%` }} />
+            </span>
+            <span className="bat-cap" />
+            <span className="bat-text">{has ? `${Math.round(v)}%` : "—"}</span>
+        </span>
+    );
+}
 
 function AddDroneModal({ drone, onClose }) {
     const isEdit = Boolean(drone);
@@ -242,14 +272,110 @@ function DroneDetailsModal({ drone, onClose, onControl }) {
     );
 }
 
+function QuickControlModal({ drone, t, now, onClose, onFullControl }) {
+    const status = getDroneStatus(t, now);
+    const [mapMode, setMapMode] = useState("dark");
+    const mode = MAP_MODES[mapMode];
+    // Drone-এর live location থাকলে সেখানে, না থাকলে default জায়গায়
+    const center = t?.lat && t?.lon ? [t.lat, t.lon] : DEFAULT_CENTER;
+
+    return createPortal(
+        <div className="drone-overlay" onMouseDown={onClose}>
+            <div className="qc" onMouseDown={(e) => e.stopPropagation()}>
+                <header className="qc-head">
+                    <div className="qc-title">
+                        <span className={`drone-status-dot is-${status}`} data-tip={STATUS_LABEL[status]} tabIndex={0} />
+                        <strong>{drone.name}</strong>
+                        <small>{drone.type}</small>
+                    </div>
+
+                    <div className="qc-stats">
+                        <span><BatteryMedium size={14} /> {fmt(t?.battery, 0, "%")}</span>
+                        <span><MoveVertical size={14} /> {fmt(t?.alt, 1, " m")}</span>
+                        <span><Gauge size={14} /> {fmt(t?.speed, 1, " m/s")}</span>
+                    </div>
+
+                    <button type="button" className="qc-close" onClick={onClose} aria-label="Close">
+                        <X size={18} />
+                    </button>
+                </header>
+
+                <div className="qc-stage">
+                    <MapContainer center={center} zoom={18} maxZoom={20} zoomControl={false} className="qc-map">
+                        <TileLayer
+                            key={mapMode}
+                            url={mode.url}
+                            attribution={mode.attribution}
+                            maxZoom={20}
+                            maxNativeZoom={mode.nativeZoom}
+                        />
+                    </MapContainer>
+
+                    <ControlOverlay />
+
+                    {/* ডান-উপরে map mode */}
+                    <div className="qc-modes">
+                        {Object.entries(MAP_MODES).map(([key, m]) => {
+                            const Icon = m.icon;
+                            return (
+                                <button
+                                    key={key}
+                                    className={`qc-mode ${mapMode === key ? "is-active" : ""}`}
+                                    onClick={() => setMapMode(key)}
+                                    title={m.label}
+                                >
+                                    <Icon size={14} />
+                                    <span>{m.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <footer className="qc-foot">
+                    <button className="qc-full" onClick={onFullControl}>
+                        <Maximize size={16} /> Take full control from dashboard
+                    </button>
+                </footer>
+            </div>
+        </div>,
+        document.body
+    );
+}
+
 export default function AdminDronePage() {
     const [showAdd, setShowAdd] = useState(false);
-    const { drones, getDrones, isGettingDrones, deleteDrone } = useDroneState();
+    const { drones, getDrones, isGettingDrones, deleteDrone, telemetry, setTelemetry } = useDroneState();
     const [editingDrone, setEditingDrone] = useState(null);
     const [viewDrone, setViewDrone] = useState(null);
+    const socket = useAuthState((s) => s.socket);
+    const navigate = useNavigate();
+    const [controlDrone, setControlDrone] = useState(null);
+
+
+
+    // প্রতি সেকেন্ডে সময় আপডেট (৫ সেকেন্ড data না এলে লাল হবে)
+    const [now, setNow] = useState(Date.now());
+    useEffect(() => {
+        const timer = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(timer);
+    }, []);
+
+    // Drone-এর live data শোনো
+    useEffect(() => {
+        if (!socket) return;
+        socket.on("drone-telemetry", setTelemetry);
+        return () => socket.off("drone-telemetry", setTelemetry);
+    }, [socket, setTelemetry]);
+
 
     const handleControl = (drone) => {
-        console.log("Control drone:", drone._id);   // পরের ধাপে dashboard-এ নিয়ে যাব
+        setViewDrone(null);        // details popup খোলা থাকলে বন্ধ করো
+        setControlDrone(drone);    // quick control popup খোলো
+    };
+
+    const handleFullControl = (drone) => {
+        navigate(`/admin_panel/dashboard?drone=${drone._id}`);
     };
 
     const handleDelete = (drone) => {
@@ -330,6 +456,7 @@ export default function AdminDronePage() {
                                         </div>
 
                                         <div className="drone-row-actions" onClick={(e) => e.stopPropagation()}>
+                                            <BatteryIndicator value={telemetry[d._id]?.battery} />
                                             <button className="drone-act drone-act-control" onClick={() => handleControl(d)}>
                                                 <Gamepad2 size={15} /> Control
                                             </button>
@@ -339,6 +466,11 @@ export default function AdminDronePage() {
                                             <button className="drone-act drone-act-danger" title="Delete" onClick={() => handleDelete(d)}>
                                                 <Trash2 size={15} />
                                             </button>
+                                            <span
+                                                className={`drone-status-dot is-${getDroneStatus(telemetry[d._id], now)}`}
+                                                data-tip={STATUS_LABEL[getDroneStatus(telemetry[d._id], now)]}
+                                                tabIndex={0}
+                                            />
                                         </div>
                                     </li>
                                 ))}
@@ -350,6 +482,15 @@ export default function AdminDronePage() {
             {showAdd && <AddDroneModal onClose={() => setShowAdd(false)} />}
             {editingDrone && <AddDroneModal drone={editingDrone} onClose={() => setEditingDrone(null)} />}
             {viewDrone && <DroneDetailsModal drone={viewDrone} onClose={() => setViewDrone(null)} onControl={handleControl} />}
+            {controlDrone && (
+                <QuickControlModal
+                    drone={controlDrone}
+                    t={telemetry[controlDrone._id]}
+                    now={now}
+                    onClose={() => setControlDrone(null)}
+                    onFullControl={() => handleFullControl(controlDrone)}
+                />
+            )}
         </div>
     );
 }

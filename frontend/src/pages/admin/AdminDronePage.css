@@ -1,54 +1,149 @@
-.drone-page { padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+.drone-page {
+  padding: 32px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
 
-.drone-page-head { display: flex; align-items: center; justify-content: space-between; }
+.drone-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
 .drone-add-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 10px 18px; border: none; border-radius: 12px;
-  background: #16a34a; color: #fff; font-weight: 600; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
   box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
 }
-.drone-add-btn:hover { background: #15803d; }
+
+.drone-add-btn:hover {
+  background: #15803d;
+}
 
 /* Popup */
 .drone-overlay {
-  position: fixed; inset: 0; z-index: 1000;
-  display: grid; place-items: center; padding: 20px;
-  background: rgba(20, 18, 35, 0.35); backdrop-filter: blur(8px);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 18, 35, 0.35);
+  backdrop-filter: blur(8px);
 }
+
 .drone-modal {
-  width: min(560px, 100%); max-height: 90vh; overflow-y: auto;
-  padding: 24px; border-radius: 20px; background: #fff;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
   box-shadow: 0 30px 80px rgba(20, 18, 35, 0.35);
 }
-.drone-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.drone-modal-head h2 { margin: 0; }
-.drone-close { border: none; background: #f1f0f7; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+
+.drone-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.drone-modal-head h2 {
+  margin: 0;
+}
+
+.drone-close {
+  border: none;
+  background: #f1f0f7;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
 
 .drone-pic {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  margin-bottom: 18px; cursor: pointer; color: #6b6a7b; font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  color: #6b6a7b;
+  font-size: 13px;
 }
-.drone-pic img, .drone-pic svg {
-  width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
-  background: #f1f0f7; padding: 0;
-}
-.drone-pic svg { padding: 30px; box-sizing: border-box; }
 
-.drone-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.drone-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #6b6a7b; }
-.drone-fields input {
-  padding: 10px 12px; border: 1px solid #ecebf3; border-radius: 10px; font-size: 14px; outline: none;
+.drone-pic img,
+.drone-pic svg {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f1f0f7;
+  padding: 0;
 }
-.drone-fields input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
+
+.drone-pic svg {
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.drone-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.drone-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #6b6a7b;
+}
+
+.drone-fields input {
+  padding: 10px 12px;
+  border: 1px solid #ecebf3;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.drone-fields input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
 
 .drone-save {
-  width: 100%; margin-top: 18px; padding: 12px; border: none; border-radius: 12px;
-  background: #16a34a; color: #fff; font-weight: 600; cursor: pointer;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }
-.drone-save:hover { background: #15803d; }
 
-@media (max-width: 520px) { .drone-fields { grid-template-columns: 1fr; } }
+.drone-save:hover {
+  background: #15803d;
+}
+
+@media (max-width: 520px) {
+  .drone-fields {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ---------- Green theme (Users.css-এর বেগুনি রঙের জায়গায়) ---------- */
 .drones-green {
@@ -59,71 +154,517 @@
     radial-gradient(900px 400px at 100% 0%, rgba(34, 197, 94, 0.12), transparent 60%),
     #f5faf6;
 }
-.drones-green .owners-count { box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35); }
-.drones-green .owner-row-head { background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(34, 197, 94, 0.06)); }
-.drones-green .owners-list .owner-row:hover { background: #f6fbf7; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.14); }
-.drones-green .owner-badge { background: rgba(22, 163, 74, 0.1); }
-.drones-green .owner-avatar { box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28); }
+
+.drones-green .owners-count {
+  box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35);
+}
+
+.drones-green .owner-row-head {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(34, 197, 94, 0.06));
+}
+
+.drones-green .owners-list .owner-row:hover,
+.drones-green .owners-list .owner-row:active,
+.drones-green .owners-list .owner-row:focus-visible {
+  background: #f6fbf7;
+  border-color: rgba(22, 163, 74, 0.4);
+  box-shadow:
+    0 0 0 4px rgba(22, 163, 74, 0.12),
+    0 8px 24px rgba(22, 163, 74, 0.25);
+}
+
+.drones-green .owner-badge {
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.drones-green .owner-avatar {
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+}
+
 .drones-green .owner-row {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) max-content;
 }
+
 @media (max-width: 720px) {
-  .drones-green .owner-row { grid-template-columns: minmax(0, 1fr); }
+  .drones-green .owner-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.drones-header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.drones-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
 /* Row-এর বাটন */
-.drone-row-actions { display: flex; gap: 6px; flex-shrink: 0; justify-self: end; }
-.drone-act {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 10px; border-radius: 10px; cursor: pointer;
-  border: 1px solid #e3efe6; background: #fff; color: #4b5563; font-size: 13px;
+.drone-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  justify-self: end;
 }
-.drone-act:hover { border-color: #16a34a; color: #16a34a; }
-.drone-act-control { background: #16a34a; border-color: #16a34a; color: #fff; }
-.drone-act-control:hover { background: #15803d; color: #fff; }
-.drone-act-danger:hover { border-color: #dc2626; color: #dc2626; }
+
+.drone-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid #e3efe6;
+  background: #fff;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.drone-act:hover {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.drone-act-control {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
+
+.drone-act-control:hover {
+  background: #15803d;
+  color: #fff;
+}
+
+.drone-act-danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
 
 /* Details popup */
-.drone-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 4px; }
-.drone-details > div { padding: 10px 12px; border-radius: 12px; background: #f6fbf7; }
-.drone-details dt { font-size: 12px; color: #6b6a7b; }
-.drone-details dd { margin: 4px 0 0; font-weight: 600; word-break: break-word; }
-.drone-save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-
-.drone-password { position: relative; display: flex; }
-.drone-password input { width: 100%; padding-right: 40px; }
-.drone-password button {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  border: none; background: none; color: #6b6a7b; cursor: pointer; display: grid;
+.drone-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 4px;
 }
-.drone-password button:hover { color: #16a34a; }
 
-.drone-pw-box { margin: 14px 0 4px; }
+.drone-details>div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6fbf7;
+}
+
+.drone-details dt {
+  font-size: 12px;
+  color: #6b6a7b;
+}
+
+.drone-details dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.drone-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.drone-password {
+  position: relative;
+  display: flex;
+}
+
+.drone-password input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.drone-password button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #6b6a7b;
+  cursor: pointer;
+  display: grid;
+}
+
+.drone-password button:hover {
+  color: #16a34a;
+}
+
+.drone-pw-box {
+  margin: 14px 0 4px;
+}
+
 .drone-pw-box .drone-password input {
-  padding: 10px 40px 10px 12px; border: 1px solid #e3efe6; border-radius: 10px;
-  background: #f6fbf7; font-size: 14px; outline: none;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #e3efe6;
+  border-radius: 10px;
+  background: #f6fbf7;
+  font-size: 14px;
+  outline: none;
 }
 
 @media (max-width: 900px) {
   .drones-green .owner-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) max-content;
   }
+
   /* Size আর Added column লুকিয়ে বাটনের জন্য জায়গা ছাড়ো */
-  .drones-green .owner-row > :nth-child(3),
-  .drones-green .owner-row > :nth-child(4) { display: none; }
+  .drones-green .owner-row> :nth-child(3),
+  .drones-green .owner-row> :nth-child(4) {
+    display: none;
+  }
 }
 
-.drone-pw-ask { display: flex; flex-direction: column; gap: 8px; }
-.drone-pw-ask label { font-size: 13px; color: #6b6a7b; }
+.drone-pw-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drone-pw-ask label {
+  font-size: 13px;
+  color: #6b6a7b;
+}
+
 .drone-pw-ask input,
 .drone-pw-shown input {
-  padding: 10px 12px; border: 1px solid #e3efe6; border-radius: 10px;
-  background: #f6fbf7; font-size: 14px; outline: none;
+  padding: 10px 12px;
+  border: 1px solid #e3efe6;
+  border-radius: 10px;
+  background: #f6fbf7;
+  font-size: 14px;
+  outline: none;
 }
-.drone-pw-ask input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }
-.drone-pw-ask-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
-.drone-pw-shown { display: flex; gap: 8px; }
-.drone-pw-shown input { flex: 1; min-width: 0; font-family: monospace; }
+.drone-pw-ask input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.drone-pw-ask-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.drone-pw-shown {
+  display: flex;
+  gap: 8px;
+}
+
+.drone-pw-shown input {
+  flex: 1;
+  min-width: 0;
+  font-family: monospace;
+}
+
+/* ================= মোবাইল ================= */
+@media (max-width: 720px) {
+  .drones-green.owners-page {
+    padding: 20px 12px 40px;
+  }
+
+  .drones-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* বাটনগুলো নামের নিচে, বাম দিকে মিলিয়ে */
+  .drones-green .drone-row-actions {
+    justify-self: start;
+    padding-left: 58px;
+  }
+
+  .drone-modal {
+    padding: 18px;
+  }
+
+  .drone-details {
+    grid-template-columns: 1fr;
+  }
+
+  .drone-pw-shown {
+    flex-direction: column;
+  }
+}
+
+/* ================= Row-এর status গোল ================= */
+.drone-status-dot {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  border-radius: 50%;
+  outline: none;
+  cursor: help;
+}
+
+.drone-status-dot.is-online {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.drone-status-dot.is-idle {
+  background: #eab308;
+  box-shadow: 0 0 8px #eab308;
+}
+
+.drone-status-dot.is-offline {
+  background: #ef4444;
+}
+
+.drone-status-dot::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.drone-status-dot:hover::after,
+.drone-status-dot:focus::after {
+  opacity: 1;
+}
+
+/* ================= Quick control popup ================= */
+.qc {
+  /* ControlOverlay-এর রঙ */
+  --bg: #0b0d10;
+  --panel: #111418;
+  --line: #22272e;
+  --text: #e6e8eb;
+  --muted: #8b949e;
+  --accent: #22c55e;
+
+  width: min(1100px, 85vw);
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.qc-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.qc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.qc-title strong {
+  font-size: 16px;
+}
+
+.qc-title small {
+  color: var(--muted);
+}
+
+.qc-title .drone-status-dot::after {
+  right: auto;
+  left: 18px;
+}
+
+.qc-stats {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qc-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-monospace, monospace;
+}
+
+.qc-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.qc-close:hover {
+  color: var(--text);
+}
+
+.qc-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.qc-map {
+  position: absolute;
+  inset: 0;
+}
+
+.qc-modes {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1001;
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(11, 13, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.qc-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.qc-mode:hover {
+  color: var(--text);
+}
+
+.qc-mode.is-active {
+  background: var(--accent);
+  color: #04130a;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .qc-mode span {
+    display: none;
+  }
+}
+
+.qc-foot {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.qc-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #04130a;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+}
+
+.qc-full:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 720px) {
+  .qc {
+    width: min(1400px, 95vw);
+    height: 92vh;
+  }
+
+  .qc-stats {
+    width: 100%;
+    margin-left: 0;
+    order: 3;
+  }
+}
+
+/* ================= Battery ================= */
+.bat {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-right: 4px;
+  align-self: center;
+}
+.bat-body {
+  position: relative;
+  width: 28px;
+  height: 14px;
+  padding: 2px;
+  border: 2px solid #9ca3af;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.bat-fill {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  transition: width 0.4s ease, background 0.3s;
+}
+.bat-cap {
+  width: 3px;
+  height: 6px;
+  border-radius: 0 2px 2px 0;
+  background: #9ca3af;
+}
+.bat-text {
+  margin-left: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+}
+
+.bat.is-green  .bat-fill { background: linear-gradient(180deg, #4ade80, #16a34a); }
+.bat.is-yellow .bat-fill { background: linear-gradient(180deg, #fde047, #eab308); }
+.bat.is-red    .bat-fill { background: linear-gradient(180deg, #f87171, #dc2626); }
+
+.bat.is-green  .bat-text { color: #16a34a; }
+.bat.is-yellow .bat-text { color: #ca8a04; }
+.bat.is-red    .bat-text { color: #dc2626; }
+.bat.is-none   .bat-text { color: #9ca3af; }
+
+.bat.is-red .bat-body { border-color: #dc2626; animation: bat-blink 1.2s infinite; }
+@keyframes bat-blink { 50% { border-color: #fca5a5; } }
