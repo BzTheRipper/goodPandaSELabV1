@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Eye, EyeOff, Loader2  } from "lucide-react";
 import { useAuthState } from "../store/useAuthStore";
+import Navigation from "./Navigation";
 
 function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -13,6 +14,9 @@ function SignupForm() {
   }
 
   return (
+    // The page around the card: background plus the top bar with the GoodPanda logo (links home).
+    <main className="auth-page">
+      <Navigation />
     <section className="auth-card" aria-labelledby="auth-title">
       <h1 id="auth-title">Create your account</h1>
       <form onSubmit={handleSubmit}>
@@ -72,13 +76,13 @@ function SignupForm() {
             isSigningUp ?
               (
                 <>
-                  <Loader2 className='size-5 animate-spin' />
+                  <Loader2 className="spin" />
                   Signing Up...
                 </>
               )
               :
               (
-                "SignUp"
+                "Sign up"
               )
           }
         </button>
@@ -87,6 +91,7 @@ function SignupForm() {
         Already have an account? <Link to="/login">Log in</Link>
       </p>
     </section>
+    </main>
   );
 }
 

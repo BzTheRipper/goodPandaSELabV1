@@ -20,6 +20,7 @@ const panel = {
     { id: "activity", path: "/admin_panel/activity", label: "Activity", title: "Platform activity", description: "Review order volume and recent platform updates.", icon: Activity },
     { id: "users", path: "/admin_panel/users", label: "Users", title: "User management", description: "Find customer and restaurant owner accounts.", icon: Users },
     { id: "approvals", path: "/admin_panel/approvals", label: "Approvals", title: "Partner approvals", description: "Review applications from restaurants that want to join GoodPanda.", icon: Store },
+    { id: "drones", path: "/admin_panel/drones", label: "Drones", title: "Drone fleet", description: "Add, edit and check the drones that deliver orders.", icon: Plane },
   ],
 };
 

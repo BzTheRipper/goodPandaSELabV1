@@ -32,9 +32,9 @@ function App() {
 
   if (isCheckAuthUser && !authUser) {
     return (
-      <div className="flex items-center justify-center h-screen bg-[#050a05]">
-        <Loader2 className='size-10 text-emerald-500 animate-spin' />
-        <span className="ml-2 text-emerald-500 font-semibold">Verifying session...</span>
+      <div className="page-loader">
+        <Loader2 className="spin" />
+        <span>Verifying session...</span>
       </div>
     )
   }

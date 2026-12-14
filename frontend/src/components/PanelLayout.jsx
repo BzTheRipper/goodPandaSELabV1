@@ -12,8 +12,9 @@ function PanelLayout({ panel, onLogout, pending, onSectionSelect }) {
           <li>
             <a href="#overview"><LayoutGrid aria-hidden="true" />Overview</a>
           </li>
+          {/* A section with its own page links there; one without a page jumps to its card below. */}
           {sections.map(({ id, label, path }) => (
-            <li key={id}><Link to={path}>{label}</Link></li>
+            <li key={id}>{path ? <Link to={path}>{label}</Link> : <a href={`#${id}`}>{label}</a>}</li>
           ))}
         </ul>
         <button className="button button-small panel-logout" type="button" onClick={onLogout} disabled={pending}>
@@ -50,16 +51,20 @@ function PanelLayout({ panel, onLogout, pending, onSectionSelect }) {
         </section>
 
         <section className="panel-section" aria-labelledby="workspace-title">
-          <h2 id="workspace-title">Coming soon</h2>
+          <h2 id="workspace-title">Workspace</h2>
           {/* Make the section cards focusable when reached through a navbar link. */}
           <div className="workspace-grid">
-            {sections.map(({ id, title, description, icon: Icon }) => (
-              <article className="workspace-card" id={id} key={id} tabIndex={-1}>
-                <Icon className="panel-icon" aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+            {sections.map(({ id, title, description, icon: Icon, path }) => {
+              const card = (
+                <article className="workspace-card" id={id} key={id} tabIndex={-1}>
+                  <Icon className="panel-icon" aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              );
+              // Cards whose page exists can be clicked to open it.
+              return path ? <Link to={path} key={id} className="workspace-link">{card}</Link> : card;
+            })}
           </div>
         </section>
       </main>

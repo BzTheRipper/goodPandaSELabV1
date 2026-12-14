@@ -3,6 +3,11 @@ import { create } from "zustand"
 import { axiosInstance } from "../lib/axiosAPI.js"
 import toast from "react-hot-toast"
 import { io } from "socket.io-client";
+import { useSocketState } from "./useSocketStore.js";
+
+// The server's error message, or a simple one if the server could not be reached
+// (then there is no err.response, and reading err.response.data would crash).
+const errorMessage = (err, fallback) => err.response?.data?.message || fallback;
 
 const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5000" : "/";
 
@@ -39,8 +44,8 @@ export const useAuthState = create((set, get) => ({
             get().connectSocket();
             toast.success(res.data.message);
         } catch (err) {
-            console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
-            toast.error(err.response.data.message);
+            console.log("Error in frontend/src/store/useAuthStore, signup", err)
+            toast.error(errorMessage(err, "Could not sign up. Please try again."));
         } finally {
             set({ isSigningUp: false })
         }
@@ -54,8 +59,8 @@ export const useAuthState = create((set, get) => ({
             get().connectSocket();
             toast.success(res.data.message);
         } catch (err) {
-            console.log("Error in frontend/src/store/useAuthStore, signup", err.response.data.message)
-            toast.error(err.response.data.message);
+            console.log("Error in frontend/src/store/useAuthStore, login", err)
+            toast.error(errorMessage(err, "Could not log in. Please try again."));
         } finally {
             set({ isLoggingIn: false })
         }
@@ -67,7 +72,7 @@ export const useAuthState = create((set, get) => ({
             const res = await axiosInstance.post("/auth/logout");
             toast.success("Logged Out Successfully!");
         } catch (err) {
-            toast.error(err.response.data.message);
+            toast.error(errorMessage(err, "Could not log out. Please try again."));
         } finally {
             get().disconnectSocket();
             set({ authUser: null, isLoggingOut: false })
@@ -97,6 +102,9 @@ export const useAuthState = create((set, get) => ({
     disconnectSocket: () => {
         get().socket?.disconnect();
         set({ socket: null, onlineUsers: [] });
+        // Forget the chat messages received in this session, so the next person
+        // who logs in on this browser can't see them.
+        useSocketState.setState({ messages: [] });
 
     },
 

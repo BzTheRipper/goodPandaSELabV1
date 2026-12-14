@@ -41,6 +41,15 @@ function SkeletonRow() {
     );
 }
 
+// Closes a popup when Esc is pressed, like the chat popup does.
+function useCloseOnEscape(onClose) {
+    useEffect(() => {
+        const onKey = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [onClose]);
+}
+
 const formatDate = (date) =>
     date ? new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
@@ -61,6 +70,7 @@ function AddDroneModal({ drone, onClose }) {
     const { addDrone, editDrone, isAddingDrone, isEditingDrone } = useDroneState();
     const [showPassword, setShowPassword] = useState(false);
     const saving = isAddingDrone || isEditingDrone;
+    useCloseOnEscape(onClose);
 
 
     const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -138,6 +148,7 @@ function DroneDetailsModal({ drone, onClose, onControl }) {
     const [password, setPassword] = useState(null);
     const [visible, setVisible] = useState(false);
     const [loadingPw, setLoadingPw] = useState(false);
+    useCloseOnEscape(onClose);
 
     const handleConfirm = async (e) => {
         e.preventDefault();

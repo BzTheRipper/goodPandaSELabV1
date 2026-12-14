@@ -151,3 +151,25 @@
 @media (prefers-reduced-motion: reduce) {
   .owner-row, .owners-back, .skeleton { transition: none; animation: none; }
 }
+/* ---------- Admin Users page ----------
+   Same blue as the admin homepage (.panel-admin in styles.css).
+   Only pages with the "admin-theme" class get it. */
+.owners-page.admin-theme {
+  --accent: #31568d;
+  --accent-2: #4a78b8;
+  --ink: #253750;
+  --muted: #4d617c;
+  --card: #fcfdff;
+  --line: #d9e3f2;
+  background: radial-gradient(circle at 85% 0%, #e2ebfa 0, transparent 35%), #f3f6fb;
+}
+.admin-theme .owners-back { box-shadow: 0 2px 8px #31568d12; }
+.admin-theme .owners-count { box-shadow: 0 10px 30px #31568d40; }
+.admin-theme .owners-table { box-shadow: 0 14px 40px #31568d0f; }
+.admin-theme .owner-row-head { background: #e2ebfa; }
+.admin-theme .owners-list .owner-row:hover { background: #f5f8fd; box-shadow: 0 6px 18px #31568d1a; }
+.admin-theme .owner-badge { background: #e2ebfa; }
+.admin-theme .owner-avatar { box-shadow: 0 4px 12px #31568d33; }
+.admin-theme .owner-avatar img,
+.admin-theme .owner-avatar svg { background: #eef3fa; color: #9fb2cc; }
+.admin-theme .skeleton { background: linear-gradient(90deg, #e6edf7 25%, #f5f8fd 50%, #e6edf7 75%); background-size: 200% 100%; }

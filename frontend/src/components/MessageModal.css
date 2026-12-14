@@ -185,3 +185,22 @@
 @media (prefers-reduced-motion: reduce) {
   .msg-overlay, .msg-box, .msg-skel { animation: none; }
 }
+/* Admin blue, for the chat opened from the admin Users page (theme="admin"). */
+.msg-overlay.msg-theme-admin {
+  --accent: #31568d;
+  --accent-2: #4a78b8;
+  --ink: #253750;
+  --muted: #4d617c;
+  --line: #d9e3f2;
+}
+.msg-theme-admin .msg-box { box-shadow: 0 30px 80px #1a2a4059, 0 0 60px #31568d33; }
+.msg-theme-admin .msg-header { background: #e2ebfa; }
+.msg-theme-admin .msg-avatar img,
+.msg-theme-admin .msg-avatar svg { background: #eef3fa; color: #9fb2cc; }
+.msg-theme-admin .msg-body,
+.msg-theme-admin .msg-input-row input { background: #f7f9fd; }
+.msg-theme-admin .msg-skel { background: linear-gradient(90deg, #e6edf7 25%, #f5f8fd 50%, #e6edf7 75%); background-size: 200% 100%; }
+.msg-theme-admin .msg-meta { color: #8a9bb3; }
+.msg-theme-admin .msg-bubble-me { box-shadow: 0 6px 16px #31568d4d; }
+.msg-theme-admin .msg-input-row input:focus { box-shadow: 0 0 0 4px #31568d26; }
+.msg-theme-admin .msg-send { box-shadow: 0 6px 16px #31568d59; }

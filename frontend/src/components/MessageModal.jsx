@@ -130,6 +130,7 @@ export default function MessageModal({ user, onClose, theme }) {
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
+            maxLength={1000} // same limit as the database; longer messages would not be saved
             placeholder={`Message ${user.fullname}...`}
             aria-label="Type a message"
           />
