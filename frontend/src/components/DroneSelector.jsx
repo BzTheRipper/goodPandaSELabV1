@@ -67,6 +67,7 @@ export default function DroneSelector({ drones, isLoading, selectedIds, onChange
       <label className="sel-label">Status</label>
       <select className="sel-input" value={status} onChange={(e) => setStatus(e.target.value)}>
         <option value="all">Show all</option>
+        <option value="online">Only online</option>
         <option value="idle">Only idle</option>
         <option value="offline">Only offline</option>
       </select>
