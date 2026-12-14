@@ -121,7 +121,7 @@ export default function Admins() {
       </div>
 
       {selectedAdmin && (
-        <MessageModal chatId={selectedAdmin._id} user={selectedAdmin} onClose={() => setSelectedAdmin(null)} theme="owner" />
+        <MessageModal user={selectedAdmin} onClose={() => setSelectedAdmin(null)} theme="owner" />
       )}
     </div>
   );

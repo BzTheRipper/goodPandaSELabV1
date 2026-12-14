@@ -12,7 +12,6 @@ import Drone from "../models/drone.model.js";
 import "dotenv/config";
 
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
-const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
 const frontendOrigin = `http://localhost:${frontendPort}`;
 
 export const app = express();

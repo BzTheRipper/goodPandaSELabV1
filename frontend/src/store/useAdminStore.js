@@ -10,7 +10,6 @@ export const useAdminState = create((set) => ({
         set({ isGettingOwners: true });
         try {
             const res = await axiosInstance.get("/admin/get_restaurant_owners");
-            console.log("Restaurant owners:", res.data);
             set({ owners: res.data });
         } catch (err) {
             toast.error(err.response?.data?.message || "Could not load owners");

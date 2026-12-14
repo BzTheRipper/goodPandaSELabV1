@@ -1,7 +1,6 @@
-import { Heart, Package, ReceiptText, Utensils } from "lucide-react";
+import { Heart, Loader2, Package, ReceiptText, Utensils } from "lucide-react";
 import PanelLayout from "../../components/PanelLayout";
 import { useAuthState } from "../../store/useAuthStore";
-import { Loader2 } from "lucide-react";
 
 const panel = {
   accent: "customer",

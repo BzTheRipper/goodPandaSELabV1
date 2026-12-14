@@ -46,10 +46,8 @@ export default function Users() {
         getOwners();
     }, [getOwners]);
 
-    //console.log(selectedOwner);
-
     return (
-        <div className="owners-page">
+        <div className="owners-page admin-theme">
             <div className="owners-container">
                 <Link to="/admin_panel" className="owners-back">
                     <ArrowLeft size={16} /> Back to panel
@@ -123,7 +121,7 @@ export default function Users() {
                 )}
             </div>
             {selectedOwner && (
-  <MessageModal user={selectedOwner} onClose={() => setSelectedOwner(null)} />
+  <MessageModal user={selectedOwner} onClose={() => setSelectedOwner(null)} theme="admin" />
 )}
         </div>
     );

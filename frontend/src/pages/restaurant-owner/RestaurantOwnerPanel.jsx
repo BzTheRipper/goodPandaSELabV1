@@ -1,8 +1,7 @@
 // RestaurantOwnerPanel.jsx
-import { BarChart3, BookOpen, ClipboardList, MessageCircle, Star, Store } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardList, Loader2, MessageCircle, Star, Store } from "lucide-react";
 import PanelLayout from "../../components/PanelLayout";
 import { useAuthState } from "../../store/useAuthStore";
-import { Loader2 } from "lucide-react";
 
 const panel = {
   accent: "owner",
