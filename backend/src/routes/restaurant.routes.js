@@ -9,6 +9,7 @@ import {
   setRestaurantStatus,
   updateMyRestaurant
 } from "../controllers/restaurant.controller.js";
+import { getRestaurantMenu } from "../controllers/menu.controller.js";
 import { protectRoute, requireRole } from "../middleware/auth.middleware.js";
 
 // Restaurant endpoints, mounted under /api/restaurants.
@@ -27,5 +28,6 @@ router.patch("/:id/status", protectRoute, requireRole("admin"), setRestaurantSta
 // Public: anyone can browse approved restaurants.
 router.get("/", listRestaurants);
 router.get("/:id", getRestaurant);
+router.get("/:id/menu", getRestaurantMenu);
 
 export default router;

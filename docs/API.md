@@ -201,3 +201,57 @@ Logged-in user. The whole chat between you and the user `:userId`, oldest first:
 ```
 
 A message is yours when `from` equals your own `_id`. Call this when a chat opens, then add live `new-message` events to the list. `400` for an invalid id, `401` when not logged in.
+
+## Menu
+
+Every dish belongs to one restaurant. An owner can only see and change the dishes of their own restaurant: the server finds that restaurant from the `jwt` login cookie, so a `restaurant` id sent in the body is ignored.
+
+### The dish object
+
+```json
+{
+  "_id": "...",
+  "restaurant": "<restaurant id>",
+  "name": "Chicken Pizza",
+  "description": "Medium 12\", hand-tossed",
+  "price": 650,
+  "image": "https://example.com/pizza.png",
+  "isAvailable": true,
+  "createdAt": "2026-12-14T10:00:00.000Z",
+  "updatedAt": "2026-12-14T10:00:00.000Z"
+}
+```
+
+| Field | Rules | Used for |
+| --- | --- | --- |
+| `name` | required, max 100 | Dish title |
+| `description` | text, max 500. Default `""` | Line under the title |
+| `price` | number in taka, 1 to 100,000 | Price tag |
+| `image` | empty, or a link starting with `http://` or `https://` | Dish photo (uploads are not supported yet) |
+| `isAvailable` | true/false. Default true | `false` = "Sold out" |
+
+### `GET /menu/mine`
+
+Restaurant owner. Their dishes, newest first. `404` with "You have not created a restaurant yet." if they have no restaurant, so show the "Create your restaurant" form (`POST /restaurants`).
+
+### `POST /menu`
+
+Restaurant owner. Adds a dish to their restaurant. Works while the restaurant is still `pending`, so owners can prepare their menu before approval.
+
+```json
+{ "name": "Chicken Pizza", "description": "Medium 12\"", "price": 650, "image": "", "isAvailable": true }
+```
+
+`201` with the new dish. `400` with a message when `name` or `price` is missing or invalid (for example `price` sent as text).
+
+### `PATCH /menu/:id`
+
+Restaurant owner. Send only the fields that changed, e.g. `{ "isAvailable": false }` for "sold out". `200` with the updated dish. `404` if the dish does not exist or belongs to another restaurant. `400` for an empty body or invalid values.
+
+### `DELETE /menu/:id`
+
+Restaurant owner. `200` with `{ "message": "Chicken Pizza was removed from your menu." }`. `404` if the dish does not exist or belongs to another restaurant.
+
+### `GET /restaurants/:id/menu`
+
+Public. All dishes of an approved restaurant, newest first, sold-out ones included (show them greyed out). `404` if the restaurant does not exist or is not approved.
