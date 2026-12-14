@@ -19,6 +19,7 @@ import Performance from "./pages/restaurant-owner/Performance";
 import Admins from "./pages/restaurant-owner/Admins";
 import NotFound from "./pages/NotFound";
 import AdminDronePage from "./pages/admin/AdminDronePage";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 
 function App() {
@@ -45,7 +46,7 @@ function App() {
     return page;
   };
 
-  const handleLandingPageWhileAuth = () => {
+  const handleLandingPageWhileAuth = async () => {
     if (authUser) {
       if (authUser.usertype == "customer") {
         return <Navigate to="/customer_panel" />
@@ -66,7 +67,7 @@ function App() {
 
   }
 
-  const handleSignupPageWhileAuth = () => {
+  const handleSignupPageWhileAuth = async () => {
     if (authUser) {
       if (authUser.usertype == "customer") {
         return <Navigate to="/customer_panel" />
@@ -86,7 +87,7 @@ function App() {
     }
   }
 
-  const handleLoginPageWhileAuth = () => {
+  const handleLoginPageWhileAuth = async () => {
     if (authUser) {
       if (authUser.usertype == "customer") {
         return <Navigate to="/customer_panel" />
@@ -131,6 +132,7 @@ function App() {
         <Route path="/admin_panel/approvals" element={allowOnly("admin", <Approvals />)} />
         <Route path="/admin_panel/activity" element={allowOnly("admin", <Activity />)} />
         <Route path="/admin_panel/drones" element={allowOnly("admin", <AdminDronePage />)} />
+        <Route path="/admin_panel/dashboard" element={allowOnly("admin", <AdminDashboard />)} />
 
         {/* Restaurant owner */}
         <Route path="/restaurant_owner_panel" element={allowOnly("restaurant_owner", <RestaurantOwnerPanel />)} />

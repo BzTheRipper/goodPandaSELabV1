@@ -7,6 +7,9 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
+import bcrypt from "bcryptjs";
+import Drone from "../models/drone.model.js";
+import "dotenv/config";
 
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
 const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
@@ -18,7 +21,7 @@ export const server = http.createServer(app);
 const allowedOrigins = [
   frontendOrigin,
   `http://192.168.31.96:${frontendPort}`,
-  "https://goodpanda.onrender.com" // Update this if the URL changes
+  "https://goodpandaselab.onrender.com" // Update this if the URL changes
 ];
 
 export const io = new Server(server, {
@@ -34,6 +37,16 @@ io.engine.use(cookieParser());
 // Lets a socket connect only if its login cookie is valid, like protectRoute does for normal requests.
 io.use(async (socket, next) => {
   try {
+    // Drone হলে cookie না, email/password দিয়ে যাচাই
+    const { droneEmail, dronePassword } = socket.handshake.auth || {};
+    if (droneEmail) {
+      const drone = await Drone.findOne({ email: droneEmail.toLowerCase() }).select("+passwordHash");
+      if (!drone || !(await bcrypt.compare(dronePassword || "", drone.passwordHash))) {
+        return next(new Error("Drone login failed"));
+      }
+      socket.drone = drone;
+      return next();
+    }
     const token = socket.request.cookies?.jwt;
     if (!token) return next(new Error("Unauthorized - No token provided"));
 
@@ -53,10 +66,30 @@ io.use(async (socket, next) => {
 const userSocketMap = {};
 
 io.on("connection", (socket) => {
+
   console.log("A user connected", socket.id);
 
+  // Drone হলে: id ফেরত দাও, telemetry নাও, user-এর বাকি কাজ করো না
+  if (socket.drone) {
+    const droneId = socket.drone._id.toString();
+    console.log(`🛸 Drone connected: ${socket.drone.name} (${droneId})`);
+
+    socket.emit("drone-ready", { droneId, name: socket.drone.name });
+
+    socket.on("drone-telemetry", (data = {}) => {
+      console.log(`📡 ${socket.drone.name}:`, data);
+      io.to("admins").emit("drone-telemetry", { ...data, droneId, ts: Date.now() });
+    });
+
+    socket.on("disconnect", () => console.log(`🛸 Drone disconnected: ${socket.drone.name}`));
+    return;
+  }
+
+  
   // The user id now comes from the checked login cookie, not from what the browser claims.
   const userId = socket.user._id.toString();
+  const role = socket.user.role;
+  if (role === "admin") socket.join("admins");
   socket.join(userId);
   userSocketMap[userId] = socket.id;
 
@@ -80,11 +113,11 @@ io.on("connection", (socket) => {
   });
 
 
-
   //console.log("User Socket Map value: ", userSocketMap);
 
   // Broadcast the events to all the connected clients (SENDING to the frontend/src/store/useAuthStore.connetSocket)
   io.emit("getOnlineUsers", Object.keys(userSocketMap));
+
 
   socket.on("disconnect", () => {
     console.log("A user disconnected", socket.id);

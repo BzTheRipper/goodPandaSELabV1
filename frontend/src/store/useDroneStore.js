@@ -9,6 +9,7 @@ export const useDroneState = create((set) => ({
   drones: [],
   isGettingDrones: false,
   isEditingDrone: false,
+  telemetry: {},   // { droneId: { lat, lon, alt, speed, heading, battery, ts } }
 
   addDrone: async (droneData) => {
     set({ isAddingDrone: true });
@@ -71,5 +72,7 @@ export const useDroneState = create((set) => ({
       return null;
     }
   },
+
+  setTelemetry: (t) => set((s) => ({ telemetry: { ...s.telemetry, [t.droneId]: t } })),
 
 }));

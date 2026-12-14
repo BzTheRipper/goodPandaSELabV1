@@ -23,7 +23,7 @@ export async function addDrone(req, res) {
   try {
     const { name, email, password, type, flightTime, payloadCapacity, maxAltitude, height, width, length, profilepic } = req.body;
 
-    if (!name || !email || !password || !type || flightTime === "" || payloadCapacity === "") {
+    if (!name || !email || !password || !type || flightTime === "" || payloadCapacity === "" || !maxAltitude || !height || !length) {
       return res.status(400).json({ message: "Please fill in all required fields." });
     }
 

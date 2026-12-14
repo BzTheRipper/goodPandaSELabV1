@@ -1,5 +1,5 @@
 // AdminPanel.jsx
-import {Loader2, Activity, ClipboardList, Plane, ShieldCheck, Store, Users } from "lucide-react";
+import { Activity, ClipboardList, LayoutDashboard, Plane, ShieldCheck, Store, Users } from "lucide-react";
 import PanelLayout from "../../components/PanelLayout";
 import { useAuthState } from "../../store/useAuthStore";
 
@@ -15,6 +15,7 @@ const panel = {
     { label: "Partner restaurants", icon: Store },
     { label: "Orders today", icon: ClipboardList },
     { label: "Drones", icon: Plane, path: "/admin_panel/drones" },
+    { label: "Dashboard", icon: LayoutDashboard, path: "/admin_panel/dashboard" },
   ],
   sections: [
     { id: "activity", path: "/admin_panel/activity", label: "Activity", title: "Platform activity", description: "Review order volume and recent platform updates.", icon: Activity },
