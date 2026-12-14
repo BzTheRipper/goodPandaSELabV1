@@ -1,9 +1,9 @@
 // AdminDashboard.jsx
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { MapContainer, TileLayer } from "react-leaflet";
+import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowLeft, Moon, Sun, Satellite, Maximize, PanelLeft, PanelRight } from "lucide-react";
+import { ArrowLeft, Maximize, ChevronLeft, ChevronRight } from "lucide-react";
 import "./AdminDashboard.css";
 import { useDroneState } from "../../store/useDroneStore";
 import DroneSelector from "../../components/DroneSelector";
@@ -13,12 +13,22 @@ import { useAuthState } from "../../store/useAuthStore";
 import { MAP_MODES, DEFAULT_CENTER } from "../../lib/mapModes";
 
 
+
 // মোবাইল কিনা, আর এই browser full screen পারে কিনা
 const IS_MOBILE =
   /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   window.matchMedia("(pointer: coarse)").matches;
 const CAN_FULLSCREEN = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const isFullscreenNow = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+// Panel খুললে বা বন্ধ হলে map-কে নতুন মাপ জানাও
+function MapResizer({ trigger }) {
+  const map = useMap();
+  useEffect(() => {
+    const t = setTimeout(() => map.invalidateSize(), 280);
+    return () => clearTimeout(t);
+  }, [map, trigger]);
+  return null;
+}
 
 const CARTO_KEY = import.meta.env.VITE_CARTO_KEY;
 
@@ -37,7 +47,8 @@ export default function AdminDashboard() {
 
   const [isFullscreen, setIsFullscreen] = useState(isFullscreenNow());
   const [fsDismissed, setFsDismissed] = useState(false);
-  const [panel, setPanel] = useState(null); // মোবাইলে: "left" | "right" | null
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(true); // মোবাইলে: "left" | "right" | null
 
   // Full screen ঢুকলে বা বেরোলে টের পাও
   useEffect(() => {
@@ -89,11 +100,13 @@ export default function AdminDashboard() {
     <div className="dash">
       {showFsPrompt && (
         <div className="dash-fs">
-          <button className="dash-fs-btn" onClick={goFullscreen}>
-            <Maximize size={22} /> Go to full screen
-          </button>
-          <small>Works best in landscape</small>
-          <button className="dash-fs-skip" onClick={() => setFsDismissed(true)}>Not now</button>
+          <div className="dash-fs-card">
+            <button className="dash-fs-btn" onClick={goFullscreen}>
+              <Maximize size={16} /> Go to full screen
+            </button>
+            <small>Works best in landscape</small>
+            <button className="dash-fs-skip" onClick={() => setFsDismissed(true)}>Not now</button>
+          </div>
         </div>
       )}
       {/* Top bar */}
@@ -103,20 +116,7 @@ export default function AdminDashboard() {
         </Link>
         <h1>Drone Control Dashboard</h1>
         <div className="dash-mobile-btns">
-          <button
-            className={`dash-icon-btn ${panel === "left" ? "is-active" : ""}`}
-            onClick={() => setPanel(panel === "left" ? null : "left")}
-            aria-label="Drones"
-          >
-            <PanelLeft size={16} />
-          </button>
-          <button
-            className={`dash-icon-btn ${panel === "right" ? "is-active" : ""}`}
-            onClick={() => setPanel(panel === "right" ? null : "right")}
-            aria-label="Details"
-          >
-            <PanelRight size={16} />
-          </button>
+
           {IS_MOBILE && CAN_FULLSCREEN && !isFullscreen && (
             <button className="dash-icon-btn" onClick={goFullscreen} aria-label="Full screen">
               <Maximize size={16} />
@@ -142,18 +142,24 @@ export default function AdminDashboard() {
 
       {/* তিন ভাগ: বাম | map | ডান */}
       <div className="dash-body">
-        <aside className={`dash-panel dash-left ${panel === "left" ? "is-open" : ""}`}>
-          <p className="dash-panel-title">Drones</p>
-          <DroneSelector
-            drones={drones}
-            isLoading={isGettingDrones}
-            selectedIds={selectedIds}
-            onChange={setSelectedIds}
-            telemetry={telemetry}
-          />
+        <aside className={`dash-panel dash-left ${leftOpen ? "" : "is-closed"}`}>
+          <button className="dash-handle" onClick={() => setLeftOpen(!leftOpen)} aria-label="Toggle drones">
+            {leftOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
+          </button>
+          <div className="dash-panel-inner">
+            <p className="dash-panel-title">Drones</p>
+            <DroneSelector
+              drones={drones}
+              isLoading={isGettingDrones}
+              selectedIds={selectedIds}
+              onChange={setSelectedIds}
+              telemetry={telemetry}
+            />
+          </div>
         </aside>
 
         <main className="dash-map">
+
           <MapContainer center={DEFAULT_CENTER} zoom={18} maxZoom={20} zoomControl={false} style={{ height: "100%", width: "100%" }}>
             <TileLayer
               key={mapMode}
@@ -162,13 +168,20 @@ export default function AdminDashboard() {
               maxZoom={20}
               maxNativeZoom={mode.nativeZoom}
             />
+            <MapResizer trigger={`${leftOpen}-${rightOpen}`} />
           </MapContainer>
+
           <ControlOverlay />
         </main>
 
-        <aside className={`dash-panel dash-right ${panel === "right" ? "is-open" : ""}`}>
-          <p className="dash-panel-title">Details</p>
-          <DroneDetailsPanel drones={selectedDrones} telemetry={telemetry} />
+        <aside className={`dash-panel dash-right ${rightOpen ? "" : "is-closed"}`}>
+          <button className="dash-handle" onClick={() => setRightOpen(!rightOpen)} aria-label="Toggle details">
+            {rightOpen ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          </button>
+          <div className="dash-panel-inner">
+            <p className="dash-panel-title">Details</p>
+            <DroneDetailsPanel drones={selectedDrones} telemetry={telemetry} />
+          </div>
         </aside>
       </div>
     </div>
