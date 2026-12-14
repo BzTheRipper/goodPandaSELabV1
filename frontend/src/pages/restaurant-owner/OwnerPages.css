@@ -149,6 +149,30 @@
 .op-form-error { margin: 0; color: var(--danger); font-size: 13px; }
 .op-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
+/* ---------- Menu: loading placeholders, approval note, create-restaurant card ---------- */
+.op-skeleton {
+  background: linear-gradient(90deg, #f3e6dd 25%, #fbf4ef 50%, #f3e6dd 75%);
+  background-size: 200% 100%;
+  animation: op-shimmer 1.4s infinite;
+}
+.op-skeleton-line { height: 12px; width: 80%; border-radius: 8px; }
+.op-skeleton-line.short { width: 50%; }
+@keyframes op-shimmer { to { background-position: -200% 0; } }
+
+.op-status-note {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; font-size: 13px;
+}
+.op-status-note svg { flex-shrink: 0; }
+.op-status-note.pending { background: #fff6e8; color: #825100; }
+.op-status-note.rejected { background: #fde6e1; color: var(--danger); }
+
+.op-setup { max-width: 560px; margin: 0 auto; padding: 28px; }
+.op-setup > svg { color: var(--accent); }
+.op-setup h2 { margin: 10px 0 6px; font-size: 22px; letter-spacing: -.03em; }
+.op-setup > p { margin: 0 0 18px; color: var(--muted); }
+.op-page .phone-prefix { border-color: #e6d3c7; background: #f6ebe3; color: var(--ink); }
+
 /* ---------- Orders ---------- */
 .op-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
 .op-summary-card { padding: 16px 18px; }

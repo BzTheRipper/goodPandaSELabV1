@@ -1,15 +1,7 @@
 // sampleData.js
-// Made-up data for the owner pages. The backend has no menu or order API yet,
+// Made-up data for the Orders and Performance pages. The backend has no orders API yet,
 // so these pages show this sample data. Nothing here is saved to the database.
-
-export const sampleDishes = [
-  { _id: "dish-1", name: "Chicken Pizza", description: "Medium 12\", hand-tossed, jalapeños and extra cheese.", price: 650, image: "/figma/home/chicken-pizza.png", isAvailable: true },
-  { _id: "dish-2", name: "Chicken Burger", description: "Crispy chicken, house sauce, fresh lettuce.", price: 320, image: "/figma/home/chicken-burger.png", isAvailable: true },
-  { _id: "dish-3", name: "Vegetable Burger", description: "Grilled vegetable patty with greens.", price: 280, image: "/figma/home/vegetable-burger.png", isAvailable: false },
-  { _id: "dish-4", name: "Creamy Truffle Fettuccine", description: "Fresh pasta in a white truffle cream sauce with parmesan.", price: 720, image: "/figma/restaurant/truffle-fettuccine.png", isAvailable: true },
-  { _id: "dish-5", name: "Sakura Robata Box", description: "Grilled chicken skewers, soy glaze and rice.", price: 590, image: "/figma/cart/sakura-robata-box.png", isAvailable: true },
-  { _id: "dish-6", name: "Lemonade", description: "Fresh mint lemonade.", price: 120, image: "/figma/home/lemonade.png", isAvailable: true },
-];
+// (The Menu page uses real data from the menu API.)
 
 // status goes: pending -> preparing -> ready -> delivered (or cancelled)
 export const sampleOrders = [

@@ -4,6 +4,7 @@ import { axiosInstance } from "../lib/axiosAPI.js"
 import toast from "react-hot-toast"
 import { io } from "socket.io-client";
 import { useSocketState } from "./useSocketStore.js";
+import { useMenuState } from "./useMenuStore.js";
 
 // The server's error message, or a simple one if the server could not be reached
 // (then there is no err.response, and reading err.response.data would crash).
@@ -73,6 +74,8 @@ export const useAuthState = create((set, get) => ({
             toast.error(errorMessage(err, "Could not log out. Please try again."));
         } finally {
             get().disconnectSocket();
+            // Forget the owner's restaurant and dishes, so the next person on this browser never sees them.
+            useMenuState.setState({ restaurant: null, hasRestaurant: null, dishes: [] });
             set({ authUser: null, isLoggingOut: false })
         }
     },

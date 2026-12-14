@@ -9,6 +9,7 @@ import adminRoutes from "./routes/admin.routes.js";
 import restaurantOwnerRoutes from "./routes/restaurant_owner.routes.js";
 import messageRoutes from "./routes/message.routes.js";
 import droneRoutes from "./routes/drone.routes.js";
+import menuRoutes from "./routes/menu.routes.js";
 
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
@@ -40,6 +41,7 @@ app.use('/api/admin', adminRoutes);
 app.use("/api/restaurant_owner", restaurantOwnerRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/drones", droneRoutes);
+app.use("/api/menu", menuRoutes);
 
 // PRODUCTION SETTINGS
 // Serves the built frontend

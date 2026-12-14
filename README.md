@@ -63,6 +63,18 @@ Live chat uses Socket.io: the connection needs the `jwt` login cookie, and every
 | --- | --- | --- | --- |
 | `GET /api/messages/:userId` | Logged-in user | None | `200` with the chat between you and that user, oldest first |
 
+## Menu API
+
+Each dish belongs to one restaurant. Owners manage only their own restaurant's dishes; the server finds the restaurant from the login cookie. Details are in [docs/API.md](docs/API.md#menu).
+
+| Endpoint | Who | Request | Successful response |
+| --- | --- | --- | --- |
+| `GET /api/menu/mine` | Restaurant owner | None | `200` with their dishes, newest first (`404` if they have no restaurant yet) |
+| `POST /api/menu` | Restaurant owner | `name`, `price`, optional `description`, `image`, `isAvailable` | `201` with the new dish |
+| `PATCH /api/menu/:id` | Restaurant owner (own dish) | Only the fields that changed | `200` with the updated dish |
+| `DELETE /api/menu/:id` | Restaurant owner (own dish) | None | `200` with a message |
+| `GET /api/restaurants/:id/menu` | Public | None | `200` with the dishes of an approved restaurant |
+
 Passwords are stored as bcrypt hashes. Signup and login set an HTTP-only `jwt` cookie, which the browser sends with credentialed API requests.
 
 ## Backend development
