@@ -311,7 +311,7 @@
   outline: none;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 721px) and (max-width: 900px) {
   .drones-green .owner-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) max-content;
   }
@@ -381,6 +381,8 @@
   .drones-green .drone-row-actions {
     justify-self: start;
     padding-left: 58px;
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
 
   .drone-modal {
