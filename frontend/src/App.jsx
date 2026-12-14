@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import toast, { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import LoginForm from "./components/LoginForm";
 import SignupForm from "./components/SignupForm";
 import Landing from "./pages/Landing";
@@ -22,7 +22,6 @@ import AdminDronePage from "./pages/admin/AdminDronePage";
 
 
 function App() {
-  const [session, setSession] = useState(undefined);
   const { checkAuth, authUser, isCheckAuthUser } = useAuthState();
 
 
@@ -45,68 +44,18 @@ function App() {
     return page;
   };
 
-  const handleLandingPageWhileAuth = () => {
-    if (authUser) {
-      if (authUser.usertype == "customer") {
-        return <Navigate to="/customer_panel" />
-      }
-      else if (authUser.usertype == "restaurant_owner") {
-        return <Navigate to="/restaurant_owner_panel" />
-      }
-      else if (authUser.usertype == "admin") {
-        return <Navigate to="/admin_panel" />
-      }
-      else {
-        return <Landing />
-      }
-    }
-    else {
-      return <Landing />;
-    }
+  // Each role's own panel page.
+  const panelPathFor = {
+    customer: "/customer_panel",
+    restaurant_owner: "/restaurant_owner_panel",
+    admin: "/admin_panel",
+  };
 
-  }
-
-  const handleSignupPageWhileAuth = () => {
-    if (authUser) {
-      if (authUser.usertype == "customer") {
-        return <Navigate to="/customer_panel" />
-      }
-      else if (authUser.usertype == "restaurant_owner") {
-        return <Navigate to="/restaurant_owner_panel" />
-      }
-      else if (authUser.usertype == "admin") {
-        return <Navigate to="/admin_panel" />
-      }
-      else {
-        return <SignupForm />;
-      }
-    }
-    else {
-      return <SignupForm />;
-    }
-  }
-
-  const handleLoginPageWhileAuth = () => {
-    if (authUser) {
-      if (authUser.usertype == "customer") {
-        return <Navigate to="/customer_panel" />
-      }
-      else if (authUser.usertype == "restaurant_owner") {
-        return <Navigate to="/restaurant_owner_panel" />
-      }
-      else if (authUser.usertype == "admin") {
-        return <Navigate to="/admin_panel" />
-      }
-      else {
-        return <LoginForm />;
-      }
-    }
-    else {
-      return <LoginForm />;
-    }
-  }
-
-
+  // Used for the home, login and signup pages: logged-in users go to their own panel instead.
+  const sendToPanelOr = (page) => {
+    const panelPath = authUser && panelPathFor[authUser.usertype];
+    return panelPath ? <Navigate to={panelPath} /> : page;
+  };
 
   return (
     <>
@@ -117,9 +66,9 @@ function App() {
         reverseOrder={false} />
 
       <Routes>
-        <Route path="/" element={handleLandingPageWhileAuth()} />
-        <Route path="/login" element={handleLoginPageWhileAuth()} />
-        <Route path="/signup" element={handleSignupPageWhileAuth()} />
+        <Route path="/" element={sendToPanelOr(<Landing />)} />
+        <Route path="/login" element={sendToPanelOr(<LoginForm />)} />
+        <Route path="/signup" element={sendToPanelOr(<SignupForm />)} />
         <Route path="/preview/*" element={<CustomerPreview />} />
 
         {/* Customer */}

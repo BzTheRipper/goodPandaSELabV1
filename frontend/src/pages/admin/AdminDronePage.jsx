@@ -167,12 +167,6 @@ function DroneDetailsModal({ drone, onClose, onControl }) {
         setStep("idle");
     };
 
-    const handleShowPassword = async () => {
-        setLoadingPw(true);
-        const pw = await getDronePassword(d._id);
-        setLoadingPw(false);
-        if (pw !== null) setPassword(pw);
-    };
     const rows = [
         ["Type", d.type],
         ["Email", d.email],

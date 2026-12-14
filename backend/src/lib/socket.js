@@ -9,7 +9,6 @@ import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
 
 const frontendPort = process.env.FRONTEND_PORT_ENV || process.env.FRONTEND_PORT || "3000";
-const backendPort = process.env.BACKEND_PORT_ENV || process.env.PORT || "5000";
 const frontendOrigin = `http://localhost:${frontendPort}`;
 
 export const app = express();
@@ -78,10 +77,6 @@ io.on("connection", (socket) => {
       console.error("Error saving message in socket.js:", error.message);
     }
   });
-
-
-
-  //console.log("User Socket Map value: ", userSocketMap);
 
   // Broadcast the events to all the connected clients (SENDING to the frontend/src/store/useAuthStore.connetSocket)
   io.emit("getOnlineUsers", Object.keys(userSocketMap));

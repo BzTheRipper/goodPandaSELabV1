@@ -46,8 +46,6 @@ export default function Users() {
         getOwners();
     }, [getOwners]);
 
-    //console.log(selectedOwner);
-
     return (
         <div className="owners-page admin-theme">
             <div className="owners-container">

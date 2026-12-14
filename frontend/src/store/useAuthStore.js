@@ -18,7 +18,6 @@ export const useAuthState = create((set, get) => ({
     isSigningUp: false,
     isLoggingIn: false,
     isLoggingOut: false,
-    userRole: null,
     socket: null,
     onlineUsers: [],
 
@@ -26,7 +25,6 @@ export const useAuthState = create((set, get) => ({
         try {
             const res = await axiosInstance.get("/auth/check");
             set({ authUser: res.data });
-            if (get().isCheckAuthUser === false && get().authUser) return;
             get().connectSocket();
         } catch (error) {
             set({ authUser: null });
@@ -69,7 +67,7 @@ export const useAuthState = create((set, get) => ({
     logout: async () => {
         set({ isLoggingOut: true })
         try {
-            const res = await axiosInstance.post("/auth/logout");
+            await axiosInstance.post("/auth/logout");
             toast.success("Logged Out Successfully!");
         } catch (err) {
             toast.error(errorMessage(err, "Could not log out. Please try again."));
@@ -84,16 +82,12 @@ export const useAuthState = create((set, get) => ({
         if (!authUser || socket) return;
 
         const newSocket = io(BASE_URL, {
-            query: { userId: authUser._id, role: authUser.usertype },
             transports: ['websocket'],
             reconnection: true,
         });
 
-        newSocket.on("connect", () => console.log("✅ Socket Connected"));
-
         newSocket.on("getOnlineUsers", (userIds) => {
             set({ onlineUsers: userIds });
-            console.log(get().onlineUsers);
         });
 
         set({ socket: newSocket });

@@ -2,7 +2,7 @@ import { LayoutGrid, LogOut } from "lucide-react";
 import Navigation from "./Navigation";
 import { Link } from "react-router-dom";
 
-function PanelLayout({ panel, onLogout, pending, onSectionSelect }) {
+function PanelLayout({ panel, onLogout, pending }) {
   const { accent, title, description, icon: PanelIcon, metrics, sections } = panel;
 
   return (

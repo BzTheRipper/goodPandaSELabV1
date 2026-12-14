@@ -13,7 +13,6 @@ import droneRoutes from "./routes/drone.routes.js";
 import { connectDB } from "./lib/db.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { Server } from "socket.io";
 import path from "path";
 import { fileURLToPath } from "url";
 import {app, server} from "./lib/socket.js";
