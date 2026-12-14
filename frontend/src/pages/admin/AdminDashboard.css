@@ -6,7 +6,9 @@
   --muted: #8b949e;
   --accent: #22c55e;
 
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -90,6 +92,8 @@
   min-height: 0;
   display: grid;
   grid-template-columns: 300px 1fr 320px;
+  /* panel লম্বা হলেও row বাড়বে না, ভেতরে scroll হবে */
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .dash-panel {
@@ -102,6 +106,8 @@
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 14px;
   box-sizing: border-box;
 }
@@ -719,8 +725,8 @@
 }
 
 .ctl-joy-base {
-  width: 300px;
-  height: 300px;
+  width: 170px;
+  height: 170px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -742,8 +748,8 @@
 }
 
 .ctl-joy-stick {
-  width: 100px;
-  height: 100px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(230, 235, 240, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.5);
@@ -1022,7 +1028,8 @@
   color: #04130a;
 }
 
-@media (max-width: 900px) {
+/* max-height: বড় ফোন landscape-এ 900px-এর বেশি চওড়া হলেও যেন মোবাইল layout পায় */
+@media (max-width: 900px), (max-height: 500px) {
   .dash-top {
     gap: 8px;
     padding: 0 8px;
@@ -1041,23 +1048,39 @@
   }
 
   .dash-body {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr;
+    position: relative;
   }
 
+  /* Panel map-এর উপরে ভাসবে */
   .dash-left,
   .dash-right {
-    width: 170px;
-    transition: width 0.25s ease;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1100; /* joystick (1000)-এর উপরে */
+    width: 190px;
+    transition: transform 0.25s ease;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
   }
 
-  .dash-left.is-closed,
+  .dash-left {
+    left: 0;
+  }
+
+  .dash-right {
+    right: 0;
+  }
+
+  /* বন্ধ হলে পাশে সরে যাবে, শুধু তীরটা কিনারায় থাকবে */
+  .dash-left.is-closed {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+
   .dash-right.is-closed {
-    width: 0;
-    border: none;
-  }
-
-  .dash-panel.is-closed .dash-panel-inner {
-    visibility: hidden;
+    transform: translateX(100%);
+    box-shadow: none;
   }
 
   .dash-panel-inner {
@@ -1123,8 +1146,8 @@
   }
 
   .ctl-joy-base {
-    width: 110px;
-    height: 110px;
+    width: 130px;
+    height: 130px;
   }
 
   .ctl-center {

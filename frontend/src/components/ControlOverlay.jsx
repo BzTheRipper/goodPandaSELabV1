@@ -1,7 +1,7 @@
 // ControlOverlay.jsx
 import { useRef, useState } from "react";
 
-const STICK = 56; // joystick-এর ভেতরের গোলের মাপ (px)
+const STICK = 44; // joystick-এর ভেতরের গোলের মাপ (px)
 
 /* ---------- Joystick (useRef দিয়ে, re-render ছাড়া) ---------- */
 function Joystick({ label, onMove }) {

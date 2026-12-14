@@ -1,7 +1,7 @@
 // AdminDashboard.jsx
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { MapContainer, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { ArrowLeft, Maximize, ChevronLeft, ChevronRight } from "lucide-react";
 import "./AdminDashboard.css";
@@ -20,15 +20,8 @@ const IS_MOBILE =
   window.matchMedia("(pointer: coarse)").matches;
 const CAN_FULLSCREEN = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const isFullscreenNow = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-// Panel খুললে বা বন্ধ হলে map-কে নতুন মাপ জানাও
-function MapResizer({ trigger }) {
-  const map = useMap();
-  useEffect(() => {
-    const t = setTimeout(() => map.invalidateSize(), 280);
-    return () => clearTimeout(t);
-  }, [map, trigger]);
-  return null;
-}
+// সরু screen (সোজা ফোন): দুই panel একসাথে ধরে না
+const NARROW = window.matchMedia("(max-width: 600px)");
 
 const CARTO_KEY = import.meta.env.VITE_CARTO_KEY;
 
@@ -47,8 +40,29 @@ export default function AdminDashboard() {
 
   const [isFullscreen, setIsFullscreen] = useState(isFullscreenNow());
   const [fsDismissed, setFsDismissed] = useState(false);
-  const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(true); // মোবাইলে: "left" | "right" | null
+  const [leftOpen, setLeftOpen] = useState(!NARROW.matches);
+  const [rightOpen, setRightOpen] = useState(!NARROW.matches);
+
+  // ফোন সোজা করলে দুই panel বন্ধ, যাতে map দেখা যায়
+  useEffect(() => {
+    const onNarrow = (e) => {
+      if (!e.matches) return;
+      setLeftOpen(false);
+      setRightOpen(false);
+    };
+    NARROW.addEventListener("change", onNarrow);
+    return () => NARROW.removeEventListener("change", onNarrow);
+  }, []);
+
+  // সরু screen-এ একটা panel খুললে অন্যটা বন্ধ হবে
+  const toggleLeft = () => {
+    if (!leftOpen && NARROW.matches) setRightOpen(false);
+    setLeftOpen(!leftOpen);
+  };
+  const toggleRight = () => {
+    if (!rightOpen && NARROW.matches) setLeftOpen(false);
+    setRightOpen(!rightOpen);
+  };
 
   // Full screen ঢুকলে বা বেরোলে টের পাও
   useEffect(() => {
@@ -62,6 +76,11 @@ export default function AdminDashboard() {
     return () => {
       document.removeEventListener("fullscreenchange", onChange);
       document.removeEventListener("webkitfullscreenchange", onChange);
+
+      // Dashboard ছাড়লে (Panel বাটন বা browser-এর back) full screen আর landscape বন্ধ
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (isFullscreenNow() && exit) Promise.resolve(exit.call(document)).catch(() => {});
+      try { screen.orientation?.unlock?.(); } catch { /* কিছু browser পারে না */ }
     };
   }, []);
 
@@ -143,7 +162,7 @@ export default function AdminDashboard() {
       {/* তিন ভাগ: বাম | map | ডান */}
       <div className="dash-body">
         <aside className={`dash-panel dash-left ${leftOpen ? "" : "is-closed"}`}>
-          <button className="dash-handle" onClick={() => setLeftOpen(!leftOpen)} aria-label="Toggle drones">
+          <button className="dash-handle" onClick={toggleLeft} aria-label="Toggle drones">
             {leftOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
           </button>
           <div className="dash-panel-inner">
@@ -168,14 +187,13 @@ export default function AdminDashboard() {
               maxZoom={20}
               maxNativeZoom={mode.nativeZoom}
             />
-            <MapResizer trigger={`${leftOpen}-${rightOpen}`} />
           </MapContainer>
 
           <ControlOverlay />
         </main>
 
         <aside className={`dash-panel dash-right ${rightOpen ? "" : "is-closed"}`}>
-          <button className="dash-handle" onClick={() => setRightOpen(!rightOpen)} aria-label="Toggle details">
+          <button className="dash-handle" onClick={toggleRight} aria-label="Toggle details">
             {rightOpen ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
           <div className="dash-panel-inner">
